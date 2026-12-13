@@ -115,7 +115,7 @@ export function Landing({ eventName, eventSlug }: { eventName?: string; eventSlu
         <div className="mx-auto grid max-w-6xl items-center md:grid-cols-[0.85fr_1.15fr]">
           <Reveal className="relative h-[520px] overflow-hidden md:h-[680px]">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={site.crowd} alt="Ana de pie, quieta y en foco, en medio de una multitud en movimiento" className="slow-zoom h-full w-full object-cover object-[50%_55%]" />
+            <img src={site.crowd} alt="ANA CODE de pie, quieta y en foco, en medio de una multitud en movimiento" className="slow-zoom h-full w-full object-cover object-[50%_55%]" />
             <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#1c0a0d] via-transparent to-transparent md:bg-gradient-to-r md:from-transparent md:via-transparent md:to-[#1c0a0d]" />
             <div aria-hidden className="absolute inset-y-0 left-0 hidden w-24 bg-gradient-to-r from-[#1c0a0d] to-transparent md:block" />
           </Reveal>

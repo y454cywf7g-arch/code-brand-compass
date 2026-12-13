@@ -15,7 +15,7 @@ export const site = {
   // Datos de contacto reales (configurar en Vercel). Vacío = no se muestra.
   contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'anacodework@gmail.com',
   whatsapp: process.env.NEXT_PUBLIC_WHATSAPP || '', // pendiente: línea de WhatsApp de ANA CODE // formato internacional, solo dígitos
-  whatsappMessage: 'Hola Ana, completé mi diagnóstico en CODE Brand Compass y quiero solicitar una sesión estratégica.',
+  whatsappMessage: 'Hola ANA CODE, completé mi diagnóstico en CODE Brand Compass y quiero solicitar una sesión estratégica.',
   bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL || '',
   siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://code-brand-compass.vercel.app',
   legal: {
