@@ -120,7 +120,7 @@ export default function Report() {
             <p className="font-serif text-[13pt]">¿Querés trabajar tu estrategia?</p>
             <p className="opacity-75">Solicitá una sesión estratégica con ANA CODE{site.whatsapp ? ` · WhatsApp +${site.whatsapp}` : ''} · Instagram @anacodepy</p>
           </div>
-          <p className="font-script text-[20pt] text-champagne">{site.tagline}</p>
+          <p className="text-[8pt] uppercase tracking-label text-champagne">{site.tagline}</p>
         </footer>
       </section>
     </div>

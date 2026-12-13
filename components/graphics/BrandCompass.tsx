@@ -12,6 +12,8 @@ interface Props {
   size?: number | string;
   intro?: boolean;
   showLegend?: boolean;
+  /** Movimiento continuo: dial que gira lento y aguja que oscila. Respeta movimiento reducido. */
+  animated?: boolean;
   className?: string;
 }
 
@@ -19,11 +21,11 @@ interface Props {
  * Brújula estratégica. Simboliza dirección: NO es un indicador de puntaje.
  * C norte · O este · D sur · E oeste.
  */
-export function BrandCompass({ priority, size = '100%', intro = true, showLegend = false, className }: Props) {
+export function BrandCompass({ priority, size = '100%', intro = true, showLegend = false, animated = false, className }: Props) {
   const target = priority ? DIM_ANGLE[priority] : 0;
-  const [angle, setAngle] = useState(intro && !prefersReducedMotion() ? -140 : target);
+  const [angle, setAngle] = useState(intro && !prefersReducedMotion() ? target - (animated ? 400 : 140) : target);
   useEffect(() => {
-    const id = setTimeout(() => setAngle(target), 120);
+    const id = setTimeout(() => setAngle(target), animated ? 300 : 120);
     return () => clearTimeout(id);
   }, [target]);
 
@@ -37,6 +39,7 @@ export function BrandCompass({ priority, size = '100%', intro = true, showLegend
     <figure className={className} style={{ width: size, margin: 0 }}>
       <svg viewBox="0 0 400 400" role="img" aria-label={priority ? `Brújula orientada hacia ${LABELS[priority]}, tu prioridad estratégica` : 'Brújula del Método CODE: Claridad, Origen, Diferencial y Expresión'}>
         <circle cx="200" cy="200" r="198" fill={color.burgundy} />
+        <g className={animated ? 'compass-dial' : undefined}>
         {[186, 170, 120, 70, 22].map((r, i) => (
           <circle key={r} cx="200" cy="200" r={r} fill="none" stroke={color.champagne} strokeWidth={i === 0 ? 1.2 : 0.6} opacity={i === 0 ? 0.9 : 0.45} />
         ))}
@@ -45,6 +48,8 @@ export function BrandCompass({ priority, size = '100%', intro = true, showLegend
           const a = pos(d, 186); const b = pos(d, major ? 166 : mid ? 174 : 179);
           return <line key={d} x1={a.x} y1={a.y} x2={b.x} y2={b.y} stroke={color.champagne} strokeWidth={major ? 1.4 : 0.6} opacity={major ? 1 : 0.6} />;
         })}
+        </g>
+        {animated && <circle className="compass-pulse" cx="200" cy="200" r="120" fill="none" stroke={color.champagne} strokeWidth="1" />}
         {/* geometría interior: cuadrado rotado y ejes */}
         <polygon points="200,80 320,200 200,320 80,200" fill="none" stroke={color.champagne} strokeWidth="0.6" opacity="0.5" />
         <polygon points="115,115 285,115 285,285 115,285" fill="none" stroke={color.champagne} strokeWidth="0.5" opacity="0.28" />
@@ -60,9 +65,11 @@ export function BrandCompass({ priority, size = '100%', intro = true, showLegend
           );
         })}
         {/* aguja */}
-        <g style={{ transform: `rotate(${angle}deg)`, transformOrigin: '200px 200px', transition: prefersReducedMotion() ? 'none' : 'transform 1.6s cubic-bezier(.22,.8,.24,1)' }}>
-          <polygon points="200,58 208,200 200,214 192,200" fill={color.champagne} />
-          <polygon points="200,342 206,200 200,188 194,200" fill="none" stroke={color.champagne} strokeWidth="1" opacity="0.7" />
+        <g style={{ transform: `rotate(${angle}deg)`, transformOrigin: '200px 200px', transition: prefersReducedMotion() ? 'none' : (animated ? 'transform 2.8s cubic-bezier(.16,.84,.24,1)' : 'transform 1.6s cubic-bezier(.22,.8,.24,1)') }}>
+          <g className={animated ? 'compass-sway' : undefined}>
+            <polygon points="200,58 208,200 200,214 192,200" fill={color.champagne} />
+            <polygon points="200,342 206,200 200,188 194,200" fill="none" stroke={color.champagne} strokeWidth="1" opacity="0.7" />
+          </g>
         </g>
         <circle cx="200" cy="200" r="7" fill={color.burgundy} stroke={color.champagne} strokeWidth="1.4" />
         <circle cx="200" cy="200" r="2" fill={color.champagne} />

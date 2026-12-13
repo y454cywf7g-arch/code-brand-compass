@@ -29,7 +29,7 @@ export function MethodExplorer() {
         <div id="method-panel" role="tabpanel" key={k} className="fade-up pt-8">
           <p className="label text-champagne">Dimensión {idx + 1} de 4 · {d.fullName}</p>
           <h3 className="mt-3 font-serif text-3xl leading-snug md:text-4xl">{d.question}</h3>
-          <p className="mt-3 font-script text-3xl text-champagne">{d.intro}</p>
+          <p className="mt-3 font-serif text-2xl italic leading-snug text-champagne">{d.intro}</p>
           <p className="label mt-8 text-ivory/60">Qué evalúa</p>
           <ul className="mt-3 flex flex-wrap gap-2">
             {d.evaluates.map((e) => <li key={e} className="border border-champagne/40 px-3 py-1.5 text-sm text-ivory/85">{e}</li>)}

@@ -56,3 +56,21 @@ body { background: #F2EAE1; color: #490E17; font-family: var(--font-sans), syste
 .slow-zoom { transform: scale(1.12); transition: transform 2.4s cubic-bezier(.22,.8,.24,1); }
 .in .slow-zoom { transform: scale(1); }
 @media (prefers-reduced-motion: reduce) { .slow-zoom { transform: none; transition: none; } }
+
+/* Brújula animada y sello en bucle (hero) */
+.compass-dial { transform-box: view-box; transform-origin: 200px 200px; animation: dialSpin 120s linear infinite; }
+@keyframes dialSpin { to { transform: rotate(360deg); } }
+.compass-sway { transform-box: view-box; transform-origin: 200px 200px; animation: needleSway 6s ease-in-out 3.2s infinite; }
+@keyframes needleSway { 0%, 100% { transform: rotate(0deg); } 30% { transform: rotate(6deg); } 65% { transform: rotate(-4deg); } }
+.compass-pulse { transform-box: view-box; transform-origin: 200px 200px; animation: compassPulse 4.5s ease-out 2.6s infinite; opacity: 0; }
+@keyframes compassPulse { 0% { opacity: .55; transform: scale(.5); } 70%, 100% { opacity: 0; transform: scale(1.5); } }
+.seal-breathe { animation: sealBreathe 6s ease-in-out 1.8s infinite; }
+@keyframes sealBreathe { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.04); } }
+.seal-ring-loop { animation: sealRingLoop 4.5s ease-out 1.05s infinite; }
+@keyframes sealRingLoop { 0% { opacity: .7; transform: scale(.6); } 30%, 100% { opacity: 0; transform: scale(1.9); } }
+.seal-shine-loop::after { animation: sealShineLoop 7s ease-in-out 1.9s infinite; }
+@keyframes sealShineLoop { 0% { transform: translateX(-120%); } 22%, 100% { transform: translateX(120%); } }
+@media (prefers-reduced-motion: reduce) {
+  .compass-dial, .compass-sway, .seal-breathe, .seal-ring-loop, .seal-shine-loop::after { animation: none !important; }
+  .compass-pulse { display: none; }
+}

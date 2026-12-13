@@ -220,7 +220,7 @@ export default function Flow() {
               <section className="py-10 text-center">
                 <span className="font-serif text-[9rem] leading-none text-champagne md:text-[12rem]">{dim.key}</span>
                 <h2 className="mt-2 font-serif text-4xl">{dim.name}.</h2>
-                <p className="mt-4 font-script text-4xl text-champagne">{dim.intro}</p>
+                <p className="mt-4 font-serif text-2xl italic leading-snug text-champagne md:text-3xl">{dim.intro}</p>
                 <div className="mt-12 flex justify-center gap-4">
                   <button className="btn-ghost text-ivory/70" onClick={() => go(-1)}>Atrás</button>
                   <button className="btn-primary" onClick={() => go(1)} autoFocus>Continuar <span aria-hidden>→</span></button>

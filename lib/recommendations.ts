@@ -327,9 +327,9 @@ export function territoryFor(profile: Profile) {
   const prof = profile.profession.trim();
   const goal = profile.goal.trim().replace(/\.$/, '');
   return {
-    text: `Tu territorio puede construirse en la intersección entre tu práctica como ${prof.toLowerCase()} y tu objetivo: ${goal.charAt(0).toLowerCase() + goal.slice(1)}. No es un eslogan: es el tema por el que querés que te busquen y te recomienden.`,
+    text: `Tu territorio puede construirse en la intersección entre lo que hacés («${prof}») y lo que buscás («${goal}»). No es un eslogan: es el tema por el que querés que te busquen y te recomienden.`,
     questions: [
-      `¿En qué parte de tu trabajo como ${prof.toLowerCase()} tenés más experiencia y resultados demostrables?`,
+      '¿En qué parte de tu trabajo tenés más experiencia y resultados demostrables?',
       '¿Sobre qué tema te consultan con más frecuencia?',
       '¿Para qué público ese tema es más valioso?',
     ],

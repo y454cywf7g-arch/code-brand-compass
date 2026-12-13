@@ -15,6 +15,8 @@ import { DownloadReportButton } from '@/components/report/DownloadReportButton';
 
 const fmt = (n: number) => n.toLocaleString('es-PY', { maximumFractionDigits: 2 });
 
+const fit = (el: HTMLTextAreaElement) => { el.style.height = 'auto'; el.style.height = `${el.scrollHeight + 2}px`; };
+
 export default function Results() {
   const [r, setR] = useState<StoredResult | null | undefined>(undefined);
   const [sel, setSel] = useState<DimensionKey | null>(null);
@@ -58,7 +60,7 @@ export default function Results() {
           <div className="mx-auto mt-12 w-full max-w-[320px]">
             <CodeIndexGauge value={result.index} level={result.level.name} theme="burgundy" />
           </div>
-          <p className="mt-2 font-script text-3xl text-champagne">{profileFor(result.level.name)?.name}</p>
+          <p className="mt-2 font-script text-5xl text-champagne">{profileFor(result.level.name)?.name}</p>
           <p className="mx-auto mt-2 max-w-md text-ivory/75">Tu punto de partida estratégico. {profileFor(result.level.name)?.tagline}</p>
           <p className="mx-auto mt-8 max-w-lg text-xs text-ivory/50">Autodiagnóstico estratégico orientativo, basado en tus respuestas. No es una certificación ni una comparación con el mercado.</p>
           <SyncBadge state={r.sync} onRetry={() => flushQueue()} />
@@ -66,7 +68,7 @@ export default function Results() {
       </section>
 
       <nav aria-label="Módulos" className="sticky top-0 z-20 border-b border-champagne/40 bg-ivory/95 backdrop-blur">
-        <div className="mx-auto flex max-w-5xl gap-5 overflow-x-auto px-6 py-3 text-[11px] uppercase tracking-label text-burgundy/70">
+        <div className="mx-auto flex max-w-5xl gap-5 overflow-x-auto px-6 py-3 [mask-image:linear-gradient(to_right,black_85%,transparent)] md:[mask-image:none] text-[11px] uppercase tracking-label text-burgundy/70">
           <a href="#diagnostic" className="shrink-0 hover:text-burgundy">CODE Diagnostic</a>
           <a href="#identity" className="shrink-0 hover:text-burgundy">CODE Identity</a>
           <a href="#growth" className="shrink-0 hover:text-burgundy">CODE Growth</a>
@@ -159,8 +161,8 @@ export default function Results() {
             <h2 className="mt-3 font-serif text-3xl leading-tight">Borrador inicial para trabajar tu propuesta de valor.</h2>
             <label className="mt-6 block">
               <span className="sr-only">Editar propuesta</span>
-              <textarea value={draft} onChange={(e) => saveDraft(e.target.value)} rows={4}
-                className="w-full resize-none border border-champagne bg-transparent p-5 font-serif text-2xl leading-snug text-burgundy focus:outline-none focus:ring-1 focus:ring-burgundy" />
+              <textarea value={draft} onChange={(e) => { saveDraft(e.target.value); fit(e.currentTarget); }} ref={(el) => { if (el) fit(el); }} rows={3}
+                className="w-full resize-none overflow-hidden border border-champagne bg-transparent p-5 font-serif text-xl leading-snug md:text-2xl text-burgundy focus:outline-none focus:ring-1 focus:ring-burgundy" />
             </label>
             <p className="mt-2 text-xs text-burgundy/60">Editalo hasta que suene a vos: es un punto de partida, no una definición final. Ajustalo a tus capacidades reales. Se guarda en este dispositivo.</p>
             {report.territory && (

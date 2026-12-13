@@ -23,6 +23,20 @@ const DISCOVER: { module: keyof typeof MODULES; items: string[] }[] = [
   { module: 'roadmap', items: ['Tu plan de 30 días', 'Tu informe descargable'] },
 ];
 
+const PILLARS = [
+  { t: 'Identity', d: 'Quién sos, qué te mueve y qué valor real aportás.' },
+  { t: 'Direction', d: 'Decisiones claras sobre hacia dónde crecer y qué priorizar.' },
+  { t: 'Positioning', d: 'Cómo querés ser reconocido o reconocida, y elegido o elegida.' },
+];
+
+// Solo trayectoria declarada por Ana. Sin certificaciones terminadas, clientes ni testimonios inventados.
+const TRACK = [
+  { when: '10 años', what: 'Ventas digitales' },
+  { when: '5 años', what: 'Marketing político' },
+  { when: 'Formación', what: 'Asesoría de imagen' },
+  { when: 'En curso', what: 'Coaching ejecutivo · Certificación en coaching de negocios' },
+];
+
 const STEPS = [
   { n: '01', t: 'Completá el diagnóstico', d: '16 afirmaciones del Método CODE y algunas preguntas para personalizar tu resultado.' },
   { n: '02', t: 'Descubrí tu perfil estratégico', d: 'Tu CODE Index, tu Brand DNA y la dimensión que conviene priorizar.' },
@@ -67,12 +81,12 @@ export function Landing({ eventName, eventSlug }: { eventName?: string; eventSlu
           </div>
           <div className="mx-auto w-full max-w-[300px] md:max-w-[440px]">
             <div className="relative">
-              <BrandCompass />
+              <BrandCompass animated />
               <div className="absolute left-1/2 top-1/2 w-[30%] -translate-x-1/2 -translate-y-1/2">
-                <SealStamp size={150} className="!h-auto !w-full" />
+                <SealStamp size={150} loop className="!h-auto !w-full" />
               </div>
             </div>
-            <p className="mt-5 text-center font-script text-3xl text-champagne md:text-4xl">{site.tagline}</p>
+            <p className="mt-6 text-center text-xs uppercase tracking-label text-champagne">{site.tagline}</p>
           </div>
         </div>
       </section>
@@ -176,24 +190,37 @@ export function Landing({ eventName, eventSlug }: { eventName?: string; eventSlu
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 md:grid-cols-[0.9fr_1.1fr] md:px-10 md:py-28">
           <Reveal className="relative">
             <AnaPhoto />
-            <div className="absolute -bottom-8 -right-4 w-24 md:-right-8 md:w-28"><SealStamp size={112} className="!h-auto !w-full" /></div>
+            <div className="absolute -bottom-8 -right-4 w-24 md:-right-8 md:w-28"><SealStamp size={112} loop className="!h-auto !w-full" /></div>
           </Reveal>
           <Reveal delay={120}>
             <p className="label text-burgundy/60">05 · Sobre ANA CODE</p>
-            <h2 className="mt-3 font-serif text-4xl leading-tight md:text-5xl">Identidad, dirección y crecimiento en una misma estrategia.</h2>
+            <h2 className="mt-3 font-serif text-4xl leading-tight md:text-5xl">No es solo redes ni estética. Es la <span className="italic text-champagne">estrategia</span> detrás de tu marca.</h2>
             <p className="mt-6 leading-relaxed text-burgundy/80">
-              ANA CODE es una marca especializada en la construcción, la dirección estratégica y el posicionamiento de marcas personales y profesionales.
-              Conecta identidad, experiencia, percepción, comunicación y dirección comercial: personal branding, imagen estratégica, mentalidad y growth y business management para que tu valor se traduzca en oportunidades.
+              ANA CODE acompaña la construcción, la dirección estratégica y el posicionamiento de marcas personales y profesionales.
+              Integra identidad, mentalidad, imagen estratégica, posicionamiento y marketing 360° para que tu valor se traduzca en oportunidades.
             </p>
-            <dl className="mt-10 grid grid-cols-2 gap-6 border-t border-champagne/60 pt-6">
-              {site.about.years.map((y) => (
-                <div key={y.label}>
-                  <dt className="font-serif text-5xl text-burgundy">{y.n}</dt>
-                  <dd className="mt-1 text-sm text-burgundy/70">{y.label}</dd>
-                </div>
+            <ol className="mt-9 grid gap-px bg-champagne/50 sm:grid-cols-3">
+              {PILLARS.map((p, i) => (
+                <li key={p.t} className="bg-ivory p-5">
+                  <span className="font-serif text-sm text-champagne">0{i + 1}</span>
+                  <p className="mt-2 font-serif text-2xl text-burgundy">{p.t}</p>
+                  <p className="mt-2 text-sm leading-relaxed text-burgundy/70">{p.d}</p>
+                </li>
               ))}
-            </dl>
-            <ul className="mt-6 space-y-1 text-sm text-burgundy/70">{site.about.training.map((t) => <li key={t}>{t}</li>)}</ul>
+            </ol>
+            <div className="mt-9">
+              <p className="label text-burgundy/60">Trayectoria</p>
+              <ul className="mt-3 divide-y divide-champagne/50 border-y border-champagne/50">
+                {TRACK.map((t) => (
+                  <li key={t.what} className="grid grid-cols-[6.5rem_1fr] items-baseline gap-4 py-3">
+                    <span className="font-serif text-xl text-burgundy">{t.when}</span>
+                    <span className="text-sm leading-snug text-burgundy/80">{t.what}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <p className="mt-8 font-script text-5xl leading-none text-burgundy md:text-6xl">Ana Belén Benegas</p>
+            <p className="mt-2 text-xs uppercase tracking-label text-burgundy/55">Fundadora de ANA CODE</p>
           </Reveal>
         </div>
       </section>

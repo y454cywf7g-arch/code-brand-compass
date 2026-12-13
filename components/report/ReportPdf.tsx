@@ -154,7 +154,7 @@ export async function generateReportPdf(d: ReportData): Promise<Blob> {
               </View>
             </View>
             <Text style={{ ...s.serif, fontSize: 14, marginTop: 6 }}>{d.level}</Text>
-            {d.profile ? <Text style={{ fontFamily: 'Allura', fontSize: 18, color: C.champagne }}>{d.profile}</Text> : null}
+            {d.profile ? <Text style={{ fontFamily: 'Allura', fontSize: 26, color: C.champagne }}>{d.profile}</Text> : null}
             <Text style={{ fontSize: 8, opacity: 0.7 }}>Tu punto de partida estratégico</Text>
           </View>
           <Radar bg={d.eco ? '#FFFFFF' : C.burgundy} />
@@ -252,7 +252,7 @@ export async function generateReportPdf(d: ReportData): Promise<Blob> {
               Solicitá una sesión estratégica con ANA CODE · Instagram {d.contact.instagram}{d.contact.whatsapp ? ` · WhatsApp +${d.contact.whatsapp}` : ''}{d.contact.email ? ` · ${d.contact.email}` : ''}
             </Text>
           </View>
-          <Text style={{ fontFamily: 'Allura', fontSize: 17, color: C.champagne }}>Identity. Direction. Positioning.</Text>
+          <Text style={{ fontSize: 7.5, letterSpacing: 2, color: C.champagne }}>IDENTITY. DIRECTION. POSITIONING.</Text>
         </View>
       </Page>
     </Document>
