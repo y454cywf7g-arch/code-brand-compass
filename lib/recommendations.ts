@@ -15,6 +15,7 @@ export interface Profile {
     difficulty?: string; goal6m?: string; channels?: string[]; ads?: string;
     opportunities?: string; barrier?: string; time?: string;
     offer?: string; leadSystem?: string; measure?: string;
+    valueAudience?: string; valueOutcome?: string; valueEdge?: string;
   };
 }
 
@@ -141,8 +142,24 @@ const POSITIONING: Record<string, { audience: string; outcome: string; through: 
   otro: { audience: '[tu público prioritario]', outcome: '[el resultado que ayudás a conseguir]', through: '[tu experiencia y tu diferencial]' },
 };
 
+/** Limpia una respuesta corta para insertarla en una frase: sin punto final, sin preposición inicial repetida, minúscula inicial salvo siglas. */
+function clause(raw: string | undefined, drop: RegExp) {
+  let t = (raw ?? '').trim().replace(/[.;:,\s]+$/, '').replace(drop, '').trim();
+  if (!t) return '';
+  const firstWord = t.split(/\s/)[0];
+  if (!/[A-ZÁÉÍÓÚÑ]/.test(firstWord.slice(1))) t = t.charAt(0).toLowerCase() + t.slice(1); // conserva siglas como PyMEs o ONG
+  return t;
+}
+
 export function positioningDraft(profile: Profile) {
+  const c = profile.complementary;
+  const who = clause(c.valueAudience, /^(ayudo|acompaño)\s+/i).replace(/^a\s+/i, '');
+  const what = clause(c.valueOutcome, /^(a|para)\s+/i);
+  const edge = clause(c.valueEdge, /^(a través de|gracias a|con|por)\s+/i);
+  // Con las respuestas propias, la frase se arma con sus palabras; la plantilla por sector queda solo como respaldo.
+  if (who && what) return `Ayudo a ${who} a ${what}${edge ? `, a través de ${edge}` : ''}.`;
   const t = POSITIONING[profile.sector] ?? POSITIONING.otro;
+  if (who || what || edge) return `Acompaño a ${who || t.audience} a ${what || t.outcome}, integrando ${edge || t.through}.`;
   return `Acompaño a ${t.audience} a ${t.outcome}, integrando ${t.through}.`;
 }
 

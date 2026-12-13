@@ -4,6 +4,7 @@ import { adminDb } from '@/lib/server/db';
 import { CRM_STATUSES, crmLabel, opportunityFor } from '@/lib/server/studio';
 import { addNote, updateFollowUp, anonymizeParticipant } from '../../../actions';
 import { currentAdmin } from '@/lib/server/auth';
+const VALUE_LABEL: Record<string, string> = { valueAudience: '¿A quién ayudás?', valueOutcome: '¿Qué resultado logran con vos?', valueEdge: '¿Qué te hace distinta o distinto?' };
 import { QUESTIONS, SCALE, STAGES, COMPLEMENTARY, type DimensionKey } from '@/lib/methodology';
 import { SECTORS } from '@/lib/recommendations';
 import { BrandDNARadar, PositioningMap } from '@/components/graphics';
@@ -89,7 +90,7 @@ export default async function Ficha({ params }: { params: { id: string } }) {
                     <div>
                       <PositioningMap x={(scores.C + scores.D) / 2} y={scores.E} />
                       <ul className="mt-4 space-y-1 text-sm">
-                        {Object.entries(a.complementary ?? {}).map(([k, v]) => <li key={k}><span className="text-burgundy/60">{COMPLEMENTARY.find((c) => c.key === k)?.text ?? k}</span><br />{label(k, v)}</li>)}
+                        {Object.entries(a.complementary ?? {}).map(([k, v]) => <li key={k}><span className="text-burgundy/60">{COMPLEMENTARY.find((c) => c.key === k)?.text ?? VALUE_LABEL[k] ?? k}</span><br />{label(k, v)}</li>)}
                       </ul>
                       {a.report?.actions && <><p className="mt-4 text-xs uppercase tracking-wide text-burgundy/60">Acciones sugeridas</p><ol className="list-decimal pl-5 text-sm">{a.report.actions.map((x: string) => <li key={x}>{x}</li>)}</ol></>}
                     </div>

@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { score, dimensionScore, levelFor } from '../lib/scoring.ts';
-import { buildReport, growthRecommendation } from '../lib/recommendations.ts';
+import { buildReport, growthRecommendation, positioningDraft } from '../lib/recommendations.ts';
 
 const fill = (c: number[], o: number[], d: number[], e: number[]) => {
   const all = [...c, ...o, ...d, ...e];
@@ -114,4 +114,12 @@ test('todas las respuestas en 1 y en 5', () => {
   assert.equal(r1.index, 0); assert.equal(r1.level.name, 'Exploración');
   assert.equal(r5.index, 100); assert.equal(r5.level.name, 'Expansión');
   assert.deepEqual(r1.positioning, { x: 0, y: 0 });
+});
+
+test('propuesta de valor: se arma con las palabras de la persona, con respaldo por sector y siglas', () => {
+  const base = { firstName: 'Ana', profession: 'x', sector: 'corporativo', goal: 'y', stage: 'active' };
+  assert.equal(positioningDraft({ ...base, complementary: { valueAudience: 'A mujeres profesionales.', valueOutcome: 'Para posicionarse con estrategia', valueEdge: 'con 10 años en ventas digitales.' } }),
+    'Ayudo a mujeres profesionales a posicionarse con estrategia, a través de 10 años en ventas digitales.');
+  assert.match(positioningDraft({ ...base, complementary: {} }), /^Acompaño a organizaciones/);
+  assert.equal(positioningDraft({ ...base, complementary: { valueAudience: 'PyMEs', valueOutcome: 'vender más' } }), 'Ayudo a PyMEs a vender más.');
 });

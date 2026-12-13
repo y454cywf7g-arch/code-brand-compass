@@ -17,6 +17,7 @@ type Step =
   | { kind: 'intro'; dim: DimensionKey }
   | { kind: 'question'; id: string }
   | { kind: 'complementary'; key: string }
+  | { kind: 'value' }
   | { kind: 'review' };
 
 const STEPS: Step[] = [
@@ -26,6 +27,7 @@ const STEPS: Step[] = [
     ...QUESTIONS.filter((q) => q.dimension === d.key).map((q) => ({ kind: 'question', id: q.id }) as Step),
   ]),
   ...COMPLEMENTARY.map((c) => ({ kind: 'complementary', key: c.key }) as Step),
+  { kind: 'value' },
   { kind: 'review' },
 ];
 
@@ -147,7 +149,7 @@ export default function Flow() {
         {/* Progreso */}
         <div className="mb-10" aria-label={`Progreso ${progress}%`}>
           <div className="flex justify-between text-[11px] uppercase tracking-label opacity-70">
-            <span>{currentDim ? `CODE Diagnostic · ${DIMENSIONS.find((x) => x.key === currentDim)!.fullName}` : step.kind === 'register' ? 'CODE Identity' : step.kind === 'review' ? 'CODE Brand Compass' : 'CODE Growth · Personalización'}</span>
+            <span>{currentDim ? `CODE Diagnostic · ${DIMENSIONS.find((x) => x.key === currentDim)!.fullName}` : step.kind === 'register' ? 'CODE Identity' : step.kind === 'review' ? 'CODE Brand Compass' : step.kind === 'value' ? 'CODE Identity · Propuesta de valor' : 'CODE Growth · Personalización'}</span>
             <span>{progress}%</span>
           </div>
           <div className={`mt-2 h-[2px] ${dark ? 'bg-champagne/25' : 'bg-blush'}`}>
@@ -274,6 +276,33 @@ export default function Flow() {
                   ))}
                 </fieldset>
                 <Nav onBack={() => go(-1)} onNext={() => go(1)} nextLabel={val ? 'Siguiente' : 'Omitir'} />
+              </section>
+            );
+          })()}
+
+          {step.kind === 'value' && (() => {
+            const set = (k: string, v: string) => setD({ ...d, comp: { ...d.comp, [k]: v.slice(0, 160) } });
+            const fields = [
+              { k: 'valueAudience', label: '¿A quién ayudás?', hint: 'Ej.: mujeres profesionales que quieren emprender · pymes familiares · equipos de ventas' },
+              { k: 'valueOutcome', label: '¿Qué resultado logran con vos?', hint: 'Ej.: vender sin depender de descuentos · ordenar sus finanzas · comunicar con seguridad' },
+              { k: 'valueEdge', label: '¿Qué te hace distinta o distinto?', hint: 'Ej.: 10 años en ventas digitales · un método propio · mirada de imagen y estrategia' },
+            ];
+            const ready = (d.comp.valueAudience ?? '').trim() && (d.comp.valueOutcome ?? '').trim();
+            return (
+              <section>
+                <h2 className="font-serif text-3xl leading-snug md:text-4xl">Tres respuestas cortas para que tu propuesta suene a vos.</h2>
+                <p className="mt-3 text-sm text-burgundy/65">Con tus palabras armamos un primer borrador. Después lo podés editar.</p>
+                <div className="mt-8 space-y-6">
+                  {fields.map((f) => (
+                    <label key={f.k} className="block">
+                      <span className="font-serif text-xl text-burgundy">{f.label}</span>
+                      <input value={d.comp[f.k] ?? ''} onChange={(e) => set(f.k, e.target.value)} maxLength={160}
+                        className="mt-2 w-full border-b border-burgundy/40 bg-transparent py-2 text-base text-burgundy placeholder:text-burgundy/35 focus:border-burgundy focus:outline-none" />
+                      <span className="mt-1.5 block text-xs leading-snug text-burgundy/55">{f.hint}</span>
+                    </label>
+                  ))}
+                </div>
+                <Nav onBack={() => go(-1)} onNext={() => go(1)} nextLabel={ready ? 'Siguiente' : 'Omitir'} />
               </section>
             );
           })()}

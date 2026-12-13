@@ -35,6 +35,10 @@ export const submissionSchema = z.object({
     offer: z.enum(opt('offer')).optional(),
     leadSystem: z.enum(opt('leadSystem')).optional(),
     measure: z.enum(opt('measure')).optional(),
+    // Propuesta de valor: respuestas cortas escritas por la persona
+    valueAudience: z.string().trim().max(160).optional(),
+    valueOutcome: z.string().trim().max(160).optional(),
+    valueEdge: z.string().trim().max(160).optional(),
   }),
   source: z.object({
     event: z.string().regex(/^[a-z0-9-]{2,60}$/).optional(),
