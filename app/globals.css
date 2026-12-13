@@ -1,0 +1,58 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-serif: 'DM Serif Display';
+  --font-script: 'Allura';
+  --font-sans: 'Instrument Sans';
+}
+
+html { scroll-behavior: smooth; }
+body { background: #F2EAE1; color: #490E17; font-family: var(--font-sans), system-ui, sans-serif; -webkit-font-smoothing: antialiased; }
+::selection { background: #C5A16B; color: #490E17; }
+
+@layer components {
+  .label { @apply text-[11px] uppercase tracking-label; }
+  .btn-primary { @apply inline-flex items-center justify-center gap-3 bg-champagne px-8 py-4 text-sm font-medium uppercase tracking-[0.16em] text-burgundy transition-colors hover:bg-ivory focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-champagne; }
+  .btn-dark { @apply inline-flex items-center justify-center gap-3 bg-burgundy px-8 py-4 text-sm font-medium uppercase tracking-[0.16em] text-ivory transition-colors hover:bg-burgundy-soft focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-burgundy disabled:opacity-40; }
+  .btn-ghost { @apply inline-flex items-center justify-center gap-3 border border-current px-8 py-4 text-sm uppercase tracking-[0.16em] transition-colors; }
+  .field { @apply w-full border-0 border-b border-burgundy/30 bg-transparent px-0 py-3 text-base text-burgundy placeholder:text-burgundy/40 focus:border-burgundy focus:outline-none focus:ring-0; }
+  .rule { @apply h-px w-full bg-champagne/60; }
+}
+
+.fade-up { animation: fadeUp .7s cubic-bezier(.22,.8,.24,1) both; }
+@keyframes fadeUp { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .fade-up { animation: none; } * { scroll-behavior: auto !important; } }
+
+@media print {
+  @page { size: A4 portrait; margin: 0; }
+  .no-print { display: none !important; }
+  body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+}
+
+/* Sello: estampado con presión, asentamiento y brillo único */
+.seal-stamp { animation: sealStamp 1.25s cubic-bezier(.2,.9,.25,1) .35s both; transform-origin: 50% 50%; }
+@keyframes sealStamp {
+  0%   { opacity: 0; transform: scale(2.1) rotate(-28deg); filter: blur(3px) drop-shadow(0 30px 30px rgba(0,0,0,.45)); }
+  55%  { opacity: 1; transform: scale(.9) rotate(4deg); filter: blur(0) drop-shadow(0 2px 2px rgba(0,0,0,.5)); }
+  72%  { transform: scale(1.04) rotate(-1deg); }
+  100% { opacity: 1; transform: scale(1) rotate(0); filter: drop-shadow(0 8px 14px rgba(0,0,0,.35)); }
+}
+.seal-ring { animation: sealRing 1.1s ease-out 1.05s both; }
+@keyframes sealRing { 0% { opacity: .7; transform: scale(.6); } 100% { opacity: 0; transform: scale(1.9); } }
+.seal-shine { position: absolute; inset: 0; border-radius: 9999px; overflow: hidden; pointer-events: none; }
+.seal-shine::after { content: ''; position: absolute; inset: -20%; background: linear-gradient(115deg, transparent 40%, rgba(255,235,200,.55) 50%, transparent 60%); transform: translateX(-120%); animation: sealShine 1.4s ease-in-out 1.9s both; }
+@keyframes sealShine { to { transform: translateX(120%); } }
+.seal-hover { transition: transform .5s cubic-bezier(.22,.8,.24,1); }
+.seal-hover:hover { transform: rotate(-8deg) scale(1.04); }
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .8s cubic-bezier(.22,.8,.24,1), transform .8s cubic-bezier(.22,.8,.24,1); }
+.reveal.in { opacity: 1; transform: none; }
+@media (prefers-reduced-motion: reduce) {
+  .seal-stamp, .seal-ring, .seal-shine::after { animation: none !important; opacity: 1; }
+  .seal-ring { display: none; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+}
+.slow-zoom { transform: scale(1.12); transition: transform 2.4s cubic-bezier(.22,.8,.24,1); }
+.in .slow-zoom { transform: scale(1); }
+@media (prefers-reduced-motion: reduce) { .slow-zoom { transform: none; transition: none; } }
