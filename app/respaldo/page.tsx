@@ -23,7 +23,7 @@ export default function Respaldo() {
       ))}
       <section className="mt-4 break-inside-avoid border-t border-burgundy pt-2">
         <h2 className="font-serif text-lg">Hoja de puntuación manual</h2>
-        <p>CODE Index = (C + O + D + E) ÷ 4 = ______ · Prioridad candidata: la dimensión con menor puntaje (empate: objetivo, dificultad, y luego C, O, D, E).</p>
+        <p>Brand Compass Score = (C + O + D + E) ÷ 4 = ______ · Prioridad candidata: la dimensión con menor puntaje (empate: objetivo, dificultad, y luego C, O, D, E).</p>
         <p className="mt-1">Niveles: {LEVELS.map((l, i) => `${['0', '25', '50', '75', '90'][i]}${i < 4 ? `–<${['25', '50', '75', '90'][i]}` : '–100'} ${l.name} (${PROFILES[l.name].name})`).join(' · ')}</p>
         <p className="mt-1">Equivalencias rápidas por dimensión (suma → puntaje): 4→0 · 6→12,5 · 8→25 · 10→37,5 · 12→50 · 14→62,5 · 16→75 · 18→87,5 · 20→100. Cada punto de suma = 6,25.</p>
         <p className="mt-1 text-burgundy/70">Autodiagnóstico orientativo basado en autopercepción. Al finalizar, cargá tus respuestas en el Brand Compass digital para recibir tu informe completo.</p>

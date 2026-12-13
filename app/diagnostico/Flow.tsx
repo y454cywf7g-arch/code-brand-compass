@@ -314,7 +314,7 @@ export default function Flow() {
               <img src={site.avatar} alt="" aria-hidden className="mx-auto mb-8 h-36 w-36 rounded-full border border-champagne object-cover object-top p-1" />
               <p className="label text-burgundy/60">Listo</p>
               <h2 className="mt-4 font-serif text-4xl leading-tight md:text-5xl">Tu Brand Compass está <span className="font-script text-5xl text-champagne">preparado</span>.</h2>
-              <p className="mx-auto mt-5 max-w-md text-burgundy/70">Vamos a mostrarte tu CODE Index, tu prioridad estratégica y tu Brand Roadmap de 30 días.</p>
+              <p className="mx-auto mt-5 max-w-md text-burgundy/70">Vamos a mostrarte tu Brand Compass Score, tu prioridad estratégica y tu Brand Roadmap de 30 días.</p>
               <div className="mt-12 flex justify-center gap-4">
                 <button className="btn-ghost" onClick={() => go(-1)}>Atrás</button>
                 <button className="btn-dark" disabled={busy} onClick={finish}>{busy ? 'Guardando tu diagnóstico…' : 'Ver mi resultado'} <span aria-hidden>→</span></button>

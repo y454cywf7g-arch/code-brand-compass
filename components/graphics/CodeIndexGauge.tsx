@@ -6,7 +6,7 @@ interface Props { value: number; level: string; theme?: Theme; size?: number | s
 
 const fmt = (n: number) => (Math.round(n * 100) / 100).toLocaleString('es-PY', { maximumFractionDigits: 2 });
 
-/** Indicador circular del CODE Index (0–100). Anima una sola vez al revelarse. */
+/** Indicador circular del Brand Compass Score (0–100). Anima una sola vez al revelarse. */
 export function CodeIndexGauge({ value, level, theme = 'ivory', size = '100%', animate = true }: Props) {
   const c = themeColors(theme);
   const [ref, visible] = useReveal<HTMLDivElement>();
@@ -15,7 +15,7 @@ export function CodeIndexGauge({ value, level, theme = 'ivory', size = '100%', a
   const ticks = Array.from({ length: 100 }, (_, i) => i);
   return (
     <div ref={ref} style={{ width: size }}>
-      <svg viewBox="0 0 300 300" role="img" aria-label={`CODE Index ${fmt(value)} sobre 100. Nivel: ${level}`}>
+      <svg viewBox="0 0 300 300" role="img" aria-label={`Brand Compass Score ${fmt(value)} sobre 100. Nivel: ${level}`}>
         <circle cx="150" cy="150" r="144" fill="none" stroke={c.accent} strokeWidth="0.8" opacity="0.6" />
         <circle cx="150" cy="150" r="104" fill="none" stroke={c.accent} strokeWidth="0.5" opacity="0.4" />
         {ticks.map((i) => {
@@ -28,7 +28,7 @@ export function CodeIndexGauge({ value, level, theme = 'ivory', size = '100%', a
         <circle cx="150" cy="150" r={r} fill="none" stroke={theme === 'burgundy' ? c.accent : '#490E17'} strokeWidth="3.5" strokeLinecap="round"
           strokeDasharray={circ} strokeDashoffset={circ * (1 - shown / 100)} transform="rotate(-90 150 150)" />
         <text x="150" y="148" textAnchor="middle" fontFamily={font.serif} fontSize="68" fill={c.fg}>{fmt(shown)}</text>
-        <text x="150" y="180" textAnchor="middle" fontFamily={font.sans} fontSize="11" letterSpacing="3" fill={c.muted}>CODE Index · /100</text>
+        <text x="150" y="180" textAnchor="middle" fontFamily={font.sans} fontSize="10" letterSpacing="2" fill={c.muted}>Brand Compass Score · /100</text>
       </svg>
       <p className="mt-2 text-center" style={{ fontFamily: font.serif, color: c.fg, fontSize: '1.35rem' }}>{level}</p>
     </div>

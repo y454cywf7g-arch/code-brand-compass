@@ -229,14 +229,14 @@ export const LEVELS = [
  * Perfiles de desarrollo (capa de lenguaje sobre los niveles; NO cambia fórmulas ni umbrales).
  * Correspondencia propuesta — editable en un solo lugar:
  *  Exploración (0–<25)                      → The Explorer
- *  Construcción (25–<50) y Consolidación (50–<75) → The Architect
+ *  Construcción (25–<50) → The Architect · Consolidación (50–<75) → The Strategist
  *  Posicionamiento estratégico (75–<90)     → The Authority
  *  Expansión (90–100)                       → The Visionary
  */
 export const PROFILES: Record<string, { name: string; tagline: string }> = {
   'Exploración': { name: 'The Explorer', tagline: 'Estás descubriendo qué querés construir.' },
   'Construcción': { name: 'The Architect', tagline: 'Estás construyendo las bases de tu marca.' },
-  'Consolidación': { name: 'The Architect', tagline: 'Tu estructura está en pie: ahora toca ordenarla y potenciarla.' },
+  'Consolidación': { name: 'The Strategist', tagline: 'Tu estructura está en pie: ahora toca ordenarla y potenciarla.' },
   'Posicionamiento estratégico': { name: 'The Authority', tagline: 'Tu marca tiene dirección y empieza a ser referencia.' },
   'Expansión': { name: 'The Visionary', tagline: 'Estás en condiciones de escalar tu influencia y tus oportunidades.' },
 };

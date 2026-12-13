@@ -51,11 +51,11 @@ export default function Results() {
 
   return (
     <main>
-      {/* 1. Presentación + 2. CODE Index */}
+      {/* 1. Presentación + 2. Brand Compass Score */}
       <section className="bg-burgundy text-ivory">
         <Header />
         <div className="mx-auto max-w-5xl px-6 pb-20 pt-8 text-center md:pb-28">
-          <p className="label text-champagne fade-up">CODE Diagnostic · Mi CODE Index</p>
+          <p className="label text-champagne fade-up">CODE Diagnostic · Mi Brand Compass Score</p>
           <h1 className="fade-up mx-auto mt-4 max-w-3xl font-serif text-4xl leading-tight md:text-5xl">{report.greeting}</h1>
           <div className="mx-auto mt-12 w-full max-w-[320px]">
             <CodeIndexGauge value={result.index} level={result.level.name} theme="burgundy" />

@@ -100,7 +100,8 @@ test('motor de prioridad: empates por objetivo y dificultad, y dependencias', as
 test('perfiles por nivel y clasificación sin redondear', async () => {
   const { profileFor, levelFor } = await import('../lib/scoring.ts');
   assert.equal(profileFor('Exploración').name, 'The Explorer');
-  assert.equal(profileFor('Consolidación').name, 'The Architect');
+  assert.equal(profileFor('Consolidación').name, 'The Strategist');
+  assert.equal(profileFor('Construcción').name, 'The Architect');
   assert.equal(profileFor('Posicionamiento estratégico').name, 'The Authority');
   assert.equal(profileFor('Expansión').name, 'The Visionary');
   assert.equal(levelFor(74.999).name, 'Consolidación');

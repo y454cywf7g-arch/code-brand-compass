@@ -28,7 +28,7 @@ export default async function Overview({ searchParams }: { searchParams: Filters
         <>
           <div className="mt-8 grid grid-cols-2 gap-6 md:grid-cols-4 lg:grid-cols-6">
             <Stat label="Diagnósticos" value={a.n} note={`${a.people} personas`} />
-            <Stat label="CODE Index promedio" value={fmt(a.avgIndex)} note={`n = ${a.n}`} />
+            <Stat label="Brand Compass Score promedio" value={fmt(a.avgIndex)} note={`n = ${a.n}`} />
             <Stat label="Pedidos de asesoría" value={a.consults} />
             <Stat label="Oportunidades" value={a.opportunities} note="interés explícito o declarado" />
             <Stat label="Con autorización comercial" value={a.marketing} />

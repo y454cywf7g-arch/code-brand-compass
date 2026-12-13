@@ -12,7 +12,7 @@ export default async function CRM() {
     <div>
       <p className="label text-burgundy/60">CODE Intelligence</p>
       <h1 className="font-serif text-4xl">CRM</h1>
-      <p className="mt-2 max-w-2xl text-sm text-burgundy/70">La prioridad comercial se basa en interés explícito y necesidades declaradas. Un CODE Index bajo no implica mayor potencial comercial.</p>
+      <p className="mt-2 max-w-2xl text-sm text-burgundy/70">La prioridad comercial se basa en interés explícito y necesidades declaradas. Un Brand Compass Score bajo no implica mayor potencial comercial.</p>
       <div className="mt-6 flex gap-4 overflow-x-auto pb-6">
         {CRM_STATUSES.map((s) => {
           const col = people.filter((p) => p.crmStatus === s.value);
@@ -29,7 +29,7 @@ export default async function CRM() {
                     </div>
                     <p className="text-xs text-burgundy/60">{p.profession}</p>
                     <p className="mt-1 text-xs">Objetivo: {goalLabel[p.complementary.goal6m] ?? p.goal}</p>
-                    <p className="text-xs text-burgundy/60">CODE Index {fmt(p.index)} · prioridad {DIM[p.priority]} · {fdate(p.createdAt)}</p>
+                    <p className="text-xs text-burgundy/60">Brand Compass Score {fmt(p.index)} · prioridad {DIM[p.priority]} · {fdate(p.createdAt)}</p>
                     {p.nextAction && <p className="mt-1 text-xs">Próxima acción: {p.nextAction}</p>}
                     <form action={moveStatus} className="mt-2 flex gap-1">
                       <input type="hidden" name="participantId" value={p.participantId} />

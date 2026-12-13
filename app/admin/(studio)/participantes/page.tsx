@@ -14,12 +14,12 @@ export default async function Participantes({ searchParams }: { searchParams: Fi
       <p className="label text-burgundy/60">CODE Intelligence</p>
       <h1 className="font-serif text-4xl">Participantes</h1>
       <FilterBar events={events} params={searchParams} basePath="/admin/participantes" withExport />
-      <p className="mt-4 text-sm text-burgundy/70">{rows.length} diagnósticos · ordenar por {sortLink('', 'fecha')} · {sortLink('index_desc', 'CODE Index ↓')} · {sortLink('index_asc', 'CODE Index ↑')} · {sortLink('name', 'nombre')}</p>
+      <p className="mt-4 text-sm text-burgundy/70">{rows.length} diagnósticos · ordenar por {sortLink('', 'fecha')} · {sortLink('index_desc', 'Brand Compass Score ↓')} · {sortLink('index_asc', 'Brand Compass Score ↑')} · {sortLink('name', 'nombre')}</p>
       {rows.length === 0 ? <p className="mt-8 text-burgundy/60">No hay resultados con estos filtros.</p> : (
         <div className="mt-4 overflow-x-auto">
           <table className="w-full min-w-[960px] text-sm">
             <thead><tr className="border-b border-burgundy text-left text-xs uppercase tracking-wide text-burgundy/70">
-              <th className="py-2">Fecha</th><th>Participante</th><th>Profesión</th><th>Evento</th><th className="text-right">CODE Index</th><th>Prioridad</th><th>Comercial</th><th>Oportunidad</th><th>Estado</th>
+              <th className="py-2">Fecha</th><th>Participante</th><th>Profesión</th><th>Evento</th><th className="text-right">Brand Compass Score</th><th>Prioridad</th><th>Comercial</th><th>Oportunidad</th><th>Estado</th>
             </tr></thead>
             <tbody>
               {rows.map((r) => (

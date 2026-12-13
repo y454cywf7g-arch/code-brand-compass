@@ -30,7 +30,7 @@ export default function Privacidad() {
 
       <H id="consentimiento">3. Para qué los usamos y con qué base</H>
       <ul className="list-disc pl-5">
-        <li><strong>Procesar tu diagnóstico</strong> (necesario): calcular tu CODE Index, generar tus recomendaciones, tu Brand Roadmap y tu informe. Base: tu consentimiento al iniciar.</li>
+        <li><strong>Procesar tu diagnóstico</strong> (necesario): calcular tu Brand Compass Score, generar tus recomendaciones, tu Brand Roadmap y tu informe. Base: tu consentimiento al iniciar.</li>
         <li><strong>Comunicaciones comerciales</strong> (opcional, separado): enviarte contenidos, invitaciones y propuestas de ANA CODE. No es necesario para ver tu resultado y podés retirarlo cuando quieras.</li>
         <li><strong>Analítica no esencial</strong> (opcional, separado): hoy no usamos herramientas de terceros. Solo medimos de forma propia y agregada visitas, inicios y finalizaciones del diagnóstico, sin enviar tus respuestas a plataformas publicitarias.</li>
         <li><strong>Mejorar la metodología:</strong> con datos agregados, para identificar necesidades frecuentes y diseñar servicios y contenidos.</li>
@@ -38,7 +38,7 @@ export default function Privacidad() {
       <p className="mt-2">Registramos la fecha, la versión de esta política y la finalidad de cada consentimiento.</p>
 
       <H id="diagnostico">4. Sobre el diagnóstico</H>
-      <p>El CODE Index es un indicador orientativo basado en tu autopercepción. No fue validado científicamente, no es una certificación, no mide tu valor personal ni garantiza resultados profesionales. No realiza interpretaciones psicológicas ni clínicas. Las recomendaciones se generan con reglas definidas por ANA CODE; no usamos inteligencia artificial para calcular tus puntajes.</p>
+      <p>El Brand Compass Score es un indicador orientativo basado en tu autopercepción. No fue validado científicamente, no es una certificación, no mide tu valor personal ni garantiza resultados profesionales. No realiza interpretaciones psicológicas ni clínicas. Las recomendaciones se generan con reglas definidas por ANA CODE; no usamos inteligencia artificial para calcular tus puntajes.</p>
 
       <H>5. Dónde se guardan y quién accede</H>
       <p>Los datos se almacenan en Supabase (base de datos alojada en la región de São Paulo, Brasil) y la aplicación funciona en Vercel. Esto implica una transferencia internacional de datos a proveedores tecnológicos que aplican medidas de seguridad. Solo ANA CODE accede a los datos individuales, mediante un panel privado con autenticación. Tu resultado también queda guardado en el dispositivo donde hiciste el diagnóstico, y podés borrarlo desde la pantalla de resultados.</p>

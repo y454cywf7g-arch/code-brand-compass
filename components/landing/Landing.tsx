@@ -18,7 +18,7 @@ const IDENTIFICATION = [
 
 const DISCOVER: { module: keyof typeof MODULES; items: string[] }[] = [
   { module: 'identity', items: ['Tu perfil profesional', 'Tu propuesta preliminar de valor'] },
-  { module: 'diagnostic', items: ['Tu CODE Index', 'Tu Brand DNA', 'Tu prioridad estratégica'] },
+  { module: 'diagnostic', items: ['Tu Brand Compass Score', 'Tu Brand DNA', 'Tu prioridad estratégica'] },
   { module: 'growth', items: ['Tu mapa de posicionamiento', 'Tu estrategia de crecimiento'] },
   { module: 'roadmap', items: ['Tu plan de 30 días', 'Tu informe descargable'] },
 ];
@@ -39,7 +39,7 @@ const TRACK = [
 
 const STEPS = [
   { n: '01', t: 'Completá el diagnóstico', d: '16 afirmaciones del Método CODE y algunas preguntas para personalizar tu resultado.' },
-  { n: '02', t: 'Descubrí tu perfil estratégico', d: 'Tu CODE Index, tu Brand DNA y la dimensión que conviene priorizar.' },
+  { n: '02', t: 'Descubrí tu perfil estratégico', d: 'Tu Brand Compass Score, tu Brand DNA y la dimensión que conviene priorizar.' },
   { n: '03', t: 'Recibí tu dirección personalizada', d: 'Propuesta preliminar de valor, canal recomendado y estrategia de crecimiento.' },
   { n: '04', t: 'Empezá a trabajar tu posicionamiento', d: 'Con tu Brand Roadmap de 30 días y tu informe en PDF.' },
 ];

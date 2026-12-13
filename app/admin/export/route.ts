@@ -20,7 +20,7 @@ export async function GET(req: Request) {
   if (!admin) return new Response('No autorizado', { status: 401 });
   const f = Object.fromEntries(new URL(req.url).searchParams);
   const rows = await loadRows(f);
-  const head = ['Fecha', 'Nombre', 'Correo', 'WhatsApp', 'Profesión', 'Sector', 'Etapa', 'Objetivo', 'Evento', 'CODE Index', 'Claridad', 'Origen', 'Diferencial', 'Expresión', 'Nivel', 'Perfil', 'Prioridad', 'Crecimiento', 'Autoriza comunicaciones', 'Pidió asesoría', 'Oportunidad', 'Motivos', 'Estado CRM', 'Próxima acción', 'Versión metodológica', 'N.º diagnósticos de la persona'];
+  const head = ['Fecha', 'Nombre', 'Correo', 'WhatsApp', 'Profesión', 'Sector', 'Etapa', 'Objetivo', 'Evento', 'Brand Compass Score', 'Claridad', 'Origen', 'Diferencial', 'Expresión', 'Nivel', 'Perfil', 'Prioridad', 'Crecimiento', 'Autoriza comunicaciones', 'Pidió asesoría', 'Oportunidad', 'Motivos', 'Estado CRM', 'Próxima acción', 'Versión metodológica', 'N.º diagnósticos de la persona'];
   const lines = rows.map((r) => [
     new Date(r.createdAt).toLocaleString('es-PY', { timeZone: 'America/Asuncion' }), r.name, r.email, r.whatsapp, r.profession,
     SECTORS.find((s) => s.value === r.sector)?.label ?? r.sector, STAGES.find((s) => s.value === r.stage)?.label ?? r.stage, r.goal,

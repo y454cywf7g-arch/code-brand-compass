@@ -150,7 +150,7 @@ export async function generateReportPdf(d: ReportData): Promise<Blob> {
               <Gauge />
               <View style={{ position: 'absolute', top: 52, left: 0, width: 150, alignItems: 'center' }}>
                 <Text style={{ ...s.serif, fontSize: 28 }}>{fmt(d.index)}</Text>
-                <Text style={{ fontSize: 5.5, letterSpacing: 1.2, opacity: 0.7 }}>CODE INDEX /100</Text>
+                <Text style={{ fontSize: 5.5, letterSpacing: 1.2, opacity: 0.7 }}>BRAND COMPASS SCORE /100</Text>
               </View>
             </View>
             <Text style={{ ...s.serif, fontSize: 14, marginTop: 6 }}>{d.level}</Text>

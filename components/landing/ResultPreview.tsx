@@ -8,7 +8,8 @@ import { LEVELS, PROFILES, type DimensionKey } from '@/lib/methodology';
 const RANGE = ['0–25', '25–50', '50–75', '75–90', '90–100'];
 const GROUPS = [
   { profile: 'The Explorer', levels: [0] },
-  { profile: 'The Architect', levels: [1, 2] },
+  { profile: 'The Architect', levels: [1] },
+  { profile: 'The Strategist', levels: [2] },
   { profile: 'The Authority', levels: [3] },
   { profile: 'The Visionary', levels: [4] },
 ];
@@ -30,7 +31,7 @@ export function ResultPreview() {
       <div className="grid items-center gap-10 md:grid-cols-[0.8fr_1.2fr]">
         <div className="mx-auto w-full max-w-[280px]">
           <CodeIndexGauge value={56.25} level="Consolidación" />
-          <p className="mt-1 text-center font-serif text-lg text-burgundy">The Architect</p>
+          <p className="mt-1 text-center font-serif text-lg text-burgundy">The Strategist</p>
         </div>
         <div className="bg-burgundy p-4"><BrandDNARadar scores={EXAMPLE} priority="D" /></div>
       </div>
@@ -50,14 +51,14 @@ export function ResultPreview() {
       </div>
       <p className="mt-4 text-center text-xs text-burgundy/55">Ejemplo ilustrativo. Tu resultado se calcula con tus propias respuestas.</p>
 
-      {/* Escala de niveles agrupada por perfil: The Architect abarca dos niveles y aparece una sola vez */}
+      {/* Escala de niveles: un perfil por nivel */}
       <div className="mt-16">
-        <p className="label text-burgundy/60">Los niveles del CODE Index y sus perfiles</p>
-        <div className="mt-6 grid gap-6 md:grid-cols-[1fr_2fr_1fr_1fr] md:gap-3">
+        <p className="label text-burgundy/60">Los niveles del Brand Compass Score y sus perfiles</p>
+        <div className="mt-6 grid gap-3 md:grid-cols-5 md:gap-3">
           {GROUPS.map((g) => (
-            <div key={g.profile} className="border-t border-champagne/60 pt-3 md:border-t-0 md:pt-0">
-              <p className="font-serif text-xl text-burgundy md:text-[1.35rem]">{g.profile}</p>
-              <div className={`mt-3 grid gap-2 ${g.levels.length > 1 ? 'grid-cols-2' : 'grid-cols-1'}`}>
+            <div key={g.profile} className="grid grid-cols-[7.5rem_1fr] items-start gap-3 border-t border-champagne/60 pt-3 md:block md:border-t-0 md:pt-0">
+              <p className="font-serif text-lg leading-tight text-burgundy md:text-[1.35rem]">{g.profile}</p>
+              <div className={`md:mt-3 grid gap-2 ${g.levels.length > 1 ? 'grid-cols-2' : 'grid-cols-1'}`}>
                 {g.levels.map((i) => {
                   const l = LEVELS[i];
                   return (

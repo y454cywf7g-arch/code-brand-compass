@@ -66,7 +66,7 @@ Leyenda: ✅ desarrollado y probado acá · 🟡 desarrollado, falta probarlo co
 
 ## 5. Decisiones documentadas
 
-- **Perfiles**: Exploración → *The Explorer* · Construcción y Consolidación → *The Architect* · Posicionamiento estratégico → *The Authority* · Expansión → *The Visionary*. Es una capa de lenguaje: no cambia fórmulas ni umbrales. Se edita en `lib/methodology.ts`.
+- **Perfiles**: Exploración → *The Explorer* · Construcción → *The Architect* · Consolidación → *The Strategist* · Posicionamiento estratégico → *The Authority* · Expansión → *The Visionary*. Es una capa de lenguaje: no cambia fórmulas ni umbrales. Se edita en `lib/methodology.ts`.
 - **Cuadrantes**: un valor exactamente igual a 50 pertenece al cuadrante superior o derecho (≥ 50).
 - **Oportunidades comerciales**: *alta* cuando la persona pide una sesión; *media* cuando autorizó comunicaciones y declaró una necesidad compatible. Nunca se calcula por un puntaje bajo.
 - **Fuentes** incluidas en el proyecto (@fontsource, OFL), así que no dependen de Google Fonts el día del evento.

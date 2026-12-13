@@ -1,11 +1,11 @@
 // Configuración central de la marca y del producto.
 // Arquitectura: ANA CODE (marca) · Método CODE 2.1 (metodología) · CODE Brand Compass (producto)
-// · CODE Index (medición 0–100) · ANA CODE Studio — CODE Intelligence (gestión).
+// · Brand Compass Score (medición 0–100) · ANA CODE Studio — CODE Intelligence (gestión).
 export const site = {
   brand: 'ANA CODE',
   product: 'CODE Brand Compass',
   productFull: 'CODE Brand Compass by ANA CODE',
-  metric: 'CODE Index',
+  metric: 'Brand Compass Score',
   method: 'Método CODE 2.1',
   studio: 'ANA CODE Studio',
   studioModule: 'CODE Intelligence',
@@ -41,7 +41,7 @@ export const site = {
 /** Módulos de la experiencia del participante (y su lugar en el informe). */
 export const MODULES = {
   identity: { name: 'CODE Identity', desc: 'Quién sos, qué querés construir y tu propuesta preliminar de valor.' },
-  diagnostic: { name: 'CODE Diagnostic', desc: 'Tu CODE Index, tu Brand DNA y tu prioridad estratégica.' },
+  diagnostic: { name: 'CODE Diagnostic', desc: 'Tu Brand Compass Score, tu Brand DNA y tu prioridad estratégica.' },
   growth: { name: 'CODE Growth', desc: 'Tu mapa de posicionamiento, canal recomendado y estrategia orgánico y pauta.' },
   roadmap: { name: 'Brand Roadmap', desc: 'Tu plan de 30 días, con tareas y seguimiento.' },
 } as const;
