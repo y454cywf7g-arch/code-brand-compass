@@ -9,7 +9,7 @@ export async function GET(req: Request, { params }: { params: { slug: string } }
   if (!(await currentAdmin())) return new Response('No autorizado', { status: 401 });
   if (!/^[a-z0-9-]{2,60}$/.test(params.slug)) return new Response('Slug inválido', { status: 400 });
   const u = new URL(req.url);
-  const base = (process.env.NEXT_PUBLIC_SITE_URL ?? `${u.protocol}//${u.host}`).replace(/\/$/, '');
+  const base = ((process.env.NEXT_PUBLIC_SITE_URL || 'https://code-brand-compass.vercel.app') ?? `${u.protocol}//${u.host}`).replace(/\/$/, '');
   const target = `${base}/evento/${params.slug}`;
   const opts = { errorCorrectionLevel: 'M' as const, margin: 4, color: { dark: '#2A070D', light: '#FFFFFF' } };
   if (u.searchParams.get('format') === 'png') {

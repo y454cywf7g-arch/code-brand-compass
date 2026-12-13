@@ -4,7 +4,7 @@ import { createEvent, updateEvent } from '../../actions';
 import { adminDb } from '@/lib/server/db';
 
 function publicBaseUrl() {
-  if (process.env.NEXT_PUBLIC_SITE_URL) return process.env.NEXT_PUBLIC_SITE_URL.replace(/\/$/, '');
+  if ((process.env.NEXT_PUBLIC_SITE_URL || 'https://code-brand-compass.vercel.app')) return (process.env.NEXT_PUBLIC_SITE_URL || 'https://code-brand-compass.vercel.app').replace(/\/$/, '');
   const h = headers();
   return `${h.get('x-forwarded-proto') ?? 'https'}://${h.get('host')}`;
 }

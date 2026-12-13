@@ -229,7 +229,9 @@ export default function Results() {
                 <a href={wa} target="_blank" rel="noopener noreferrer" className="btn-dark" onClick={() => track('consultation_requested', r.clientId)}>Solicitar una sesión estratégica</a>
               ) : site.bookingUrl ? (
                 <a href={site.bookingUrl} target="_blank" rel="noopener noreferrer" className="btn-dark" onClick={() => track('consultation_requested', r.clientId)}>Solicitar una sesión estratégica</a>
-              ) : null}
+              ) : (
+                <a href={site.instagram} target="_blank" rel="noopener noreferrer" className="btn-dark" onClick={() => track('consultation_requested', r.clientId)}>Solicitar una sesión estratégica</a>
+              )}
               <DownloadReportButton r={r} className="btn-ghost text-burgundy" />
               <a href="#roadmap" className="label px-2 py-3 text-burgundy/70 hover:text-burgundy" onClick={() => track('roadmap_opened', r.clientId)}>Acceder a mi Brand Roadmap</a>
             </div>

@@ -13,14 +13,15 @@ export const site = {
   instagram: 'https://instagram.com/anacodepy',
   instagramHandle: '@anacodepy',
   // Datos de contacto reales (configurar en Vercel). Vacío = no se muestra.
-  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL ?? '',
-  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP ?? '', // formato internacional, solo dígitos
+  contactEmail: process.env.NEXT_PUBLIC_CONTACT_EMAIL || 'anacodework@gmail.com',
+  whatsapp: process.env.NEXT_PUBLIC_WHATSAPP || '', // pendiente: línea de WhatsApp de ANA CODE // formato internacional, solo dígitos
   whatsappMessage: 'Hola Ana, completé mi diagnóstico en CODE Brand Compass y quiero solicitar una sesión estratégica.',
-  bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL ?? '',
+  bookingUrl: process.env.NEXT_PUBLIC_BOOKING_URL || '',
+  siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://code-brand-compass.vercel.app',
   legal: {
     // Completar con los datos reales del responsable antes de publicar.
-    owner: process.env.NEXT_PUBLIC_LEGAL_OWNER ?? 'ANA CODE',
-    city: process.env.NEXT_PUBLIC_LEGAL_CITY ?? 'Paraguay',
+    owner: process.env.NEXT_PUBLIC_LEGAL_OWNER || 'Ana Belén Benegas Matiauda (ANA CODE)',
+    city: process.env.NEXT_PUBLIC_LEGAL_CITY || 'Lambaré, Paraguay',
     policyVersion: 'privacidad-2026-12-v1',
   },
   photo: '/brand/ana.jpg', // foto de Ana (Content Creator)
