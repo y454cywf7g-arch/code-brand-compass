@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import { createBrowserClient } from '@supabase/ssr';
+import { PUBLIC_SUPABASE_URL, PUBLIC_SUPABASE_KEY } from '@/lib/env';
 
 export default function LoginForm() {
   const [email, setEmail] = useState('');
@@ -9,7 +10,7 @@ export default function LoginForm() {
   const [busy, setBusy] = useState(false);
   const submit = async (e: React.FormEvent) => {
     e.preventDefault(); setBusy(true); setError('');
-    const supabase = createBrowserClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!);
+    const supabase = createBrowserClient(PUBLIC_SUPABASE_URL, PUBLIC_SUPABASE_KEY);
     const { error } = await supabase.auth.signInWithPassword({ email, password });
     if (error) { setError('Correo o contraseña incorrectos.'); setBusy(false); return; }
     window.location.href = '/admin';

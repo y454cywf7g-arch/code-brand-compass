@@ -16,7 +16,7 @@ export default async function Login() {
         <h1 className="mt-2 text-center font-serif text-3xl">Acceso privado</h1>
         {authConfigured() ? <LoginForm /> : (
           <p className="mt-8 border-l border-champagne pl-4 text-sm text-ivory/80">
-            El acceso todavía no está configurado. Faltan las variables NEXT_PUBLIC_SUPABASE_URL, NEXT_PUBLIC_SUPABASE_ANON_KEY y SUPABASE_SERVICE_ROLE_KEY en Vercel.
+            El acceso todavía no está configurado. Falta conectar Supabase al proyecto en Vercel (variables NEXT_PUBLIC_SUPABASE_URL, clave pública y clave secreta).
           </p>
         )}
       </div>

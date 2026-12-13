@@ -3,15 +3,16 @@ import { cookies } from 'next/headers';
 import { redirect } from 'next/navigation';
 import { createServerClient } from '@supabase/ssr';
 import { adminDb } from './db';
+import { PUBLIC_SUPABASE_URL, PUBLIC_SUPABASE_KEY, SUPABASE_SECRET } from '@/lib/env';
 
 export function authConfigured() {
-  return !!(process.env.NEXT_PUBLIC_SUPABASE_URL && process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY && process.env.SUPABASE_SERVICE_ROLE_KEY);
+  return !!(PUBLIC_SUPABASE_URL && PUBLIC_SUPABASE_KEY && SUPABASE_SECRET);
 }
 
 /** Cliente de Supabase Auth ligado a las cookies de la sesión (clave anon: RLS bloquea los datos). */
 export function sessionClient() {
   const store = cookies();
-  return createServerClient(process.env.NEXT_PUBLIC_SUPABASE_URL!, process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY!, {
+  return createServerClient(PUBLIC_SUPABASE_URL, PUBLIC_SUPABASE_KEY, {
     cookies: {
       getAll: () => store.getAll(),
       setAll: (list) => { try { list.forEach(({ name, value, options }) => store.set(name, value, options)); } catch { /* en Server Components no se puede escribir; lo hace el middleware */ } },

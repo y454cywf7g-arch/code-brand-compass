@@ -1,10 +1,11 @@
+import { PUBLIC_SUPABASE_URL, PUBLIC_SUPABASE_KEY } from '@/lib/env';
 import { NextResponse, type NextRequest } from 'next/server';
 import { createServerClient } from '@supabase/ssr';
 
 /** Mantiene viva la sesión de ANA CODE Studio (refresca cookies de Supabase Auth). */
 export async function middleware(req: NextRequest) {
   let res = NextResponse.next({ request: req });
-  const url = process.env.NEXT_PUBLIC_SUPABASE_URL, key = process.env.NEXT_PUBLIC_SUPABASE_ANON_KEY;
+  const url = PUBLIC_SUPABASE_URL, key = PUBLIC_SUPABASE_KEY;
   if (!url || !key) return res;
   const supabase = createServerClient(url, key, {
     cookies: {
