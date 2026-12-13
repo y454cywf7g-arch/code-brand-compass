@@ -44,6 +44,11 @@ const STEPS = [
   { n: '04', t: 'Empezá a trabajar tu posicionamiento', d: 'Con tu Brand Roadmap de 30 días y tu informe en PDF.' },
 ];
 
+/** Palabra clave resaltada en champagne con subrayado suave. */
+function Hl({ children }: { children: React.ReactNode }) {
+  return <strong className="font-medium text-burgundy [background:linear-gradient(transparent_62%,rgba(197,161,107,0.45)_62%)] px-0.5">{children}</strong>;
+}
+
 export function Landing({ eventName, eventSlug }: { eventName?: string; eventSlug?: string }) {
   const start = eventSlug ? `/diagnostico?event=${encodeURIComponent(eventSlug)}` : '/diagnostico';
   return (
@@ -176,7 +181,7 @@ export function Landing({ eventName, eventSlug }: { eventName?: string; eventSlu
               <p className="label text-burgundy/60">04 · Vista previa</p>
               <h2 className="mt-3 font-serif text-4xl leading-tight md:text-5xl">Un punto de partida, no una nota.</h2>
               <p className="mt-5 leading-relaxed text-burgundy/75">
-                El {site.metric} resume en una cifra de 0 a 100 cómo percibís hoy el desarrollo de tu marca. El radar muestra tu Brand DNA, la brújula señala tu prioridad y el roadmap marca el camino.
+                El <Hl>{site.metric}</Hl> resume en una cifra de 0 a 100 cómo percibís hoy el desarrollo de tu marca. El radar muestra tu <Hl>Brand DNA</Hl>, la brújula señala tu <Hl>prioridad</Hl> y el roadmap marca el <Hl>camino</Hl>.
               </p>
               <p className="mt-4 text-sm leading-relaxed text-burgundy/60">Es un autodiagnóstico orientativo: no compara con otras personas ni certifica nada. Te da dirección.</p>
             </Reveal>
@@ -185,18 +190,35 @@ export function Landing({ eventName, eventSlug }: { eventName?: string; eventSlu
         </div>
       </section>
 
+      {/* IDENTIDAD — retrato con flores */}
+      <section className="relative overflow-hidden bg-[#1c0a0d] text-ivory">
+        <div className="mx-auto grid max-w-6xl items-center md:grid-cols-[1.15fr_0.85fr]">
+          <Reveal delay={150} className="relative order-2 px-6 pb-20 md:order-1 md:px-14 md:py-24">
+            <p className="label text-champagne">Identidad antes que estética</p>
+            <h2 className="mt-4 font-serif text-4xl leading-[1.08] md:text-[3.4rem]">Tu marca <span className="font-script text-5xl text-champagne md:text-7xl">florece</span> cuando sabe quién es.</h2>
+            <p className="mt-6 max-w-md leading-relaxed text-ivory/75">
+              Antes de pensar en contenido, colores o formatos, tu marca necesita raíces: tu historia, tus valores y lo que te hace distinta o distinto. Desde ahí, todo lo demás tiene sentido.
+            </p>
+            <div className="mt-10 grid max-w-md grid-cols-2 gap-6 border-t border-champagne/40 pt-6 text-sm">
+              <div><p className="font-serif text-2xl text-ivory/50 line-through decoration-champagne/60">Copiar tendencias</p><p className="mt-1 text-ivory/55">Verse como todos</p></div>
+              <div><p className="font-serif text-2xl text-champagne">Construir identidad</p><p className="mt-1 text-ivory/80">Ser reconocible</p></div>
+            </div>
+          </Reveal>
+          <Reveal className="relative order-1 h-[520px] overflow-hidden md:order-2 md:h-[680px]">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img src="/brand/ana-flores.jpg" alt="Retrato editorial de ANA CODE con flores" loading="lazy" className="slow-zoom h-full w-full object-cover object-[50%_35%]" />
+            <div aria-hidden className="absolute inset-0 bg-gradient-to-t from-[#1c0a0d] via-transparent to-transparent md:bg-gradient-to-l md:from-transparent md:via-transparent md:to-[#1c0a0d]" />
+            <div aria-hidden className="absolute inset-y-0 right-0 hidden w-24 bg-gradient-to-l from-[#1c0a0d] to-transparent md:block" />
+          </Reveal>
+        </div>
+      </section>
+
       {/* 05 SOBRE ANA CODE */}
       <section>
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 md:grid-cols-[0.9fr_1.1fr] md:px-10 md:py-28">
-          <Reveal className="relative pb-16 md:pb-24">
-            <div className="w-[80%]"><AnaPhoto /></div>
-            <div className="absolute bottom-0 right-0 w-[52%]">
-            <figure className="overflow-hidden border-[6px] border-ivory shadow-[0_24px_48px_-20px_rgba(73,14,23,0.55)]">
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src="/brand/ana-flores.jpg" alt="Retrato editorial de ANA CODE con flores" loading="lazy" className="kenburns aspect-[3/4] w-full object-cover object-top" />
-            </figure>
-            <div className="absolute -bottom-6 -left-10 w-20 md:-left-12 md:w-24"><SealStamp size={96} loop className="!h-auto !w-full" /></div>
-            </div>
+          <Reveal className="relative">
+            <AnaPhoto />
+            <div className="absolute -bottom-8 -right-4 w-24 md:-right-8 md:w-28"><SealStamp size={112} loop className="!h-auto !w-full" /></div>
           </Reveal>
           <Reveal delay={120}>
             <p className="label text-burgundy/60">05 · Sobre ANA CODE</p>
