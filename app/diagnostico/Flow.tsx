@@ -2,7 +2,8 @@
 import { useEffect, useMemo, useState } from 'react';
 import { useRouter } from 'next/navigation';
 import { Header } from '@/components/Brand';
-import { DIMENSIONS, QUESTIONS, SCALE, COMPLEMENTARY, STAGES, METHODOLOGY_VERSION, type DimensionKey } from '@/lib/methodology';
+import { WaxLetter } from '@/components/graphics';
+import { DIMENSIONS, QUESTIONS, optionsFor, COMPLEMENTARY, STAGES, METHODOLOGY_VERSION, type DimensionKey } from '@/lib/methodology';
 import { SECTORS } from '@/lib/recommendations';
 import { registrationSchema } from '@/lib/schema';
 import { saveResult, submitAssessment, uuid, track, type StoredResult } from '@/lib/client-store';
@@ -220,7 +221,7 @@ export default function Flow() {
             const dim = DIMENSIONS.find((x) => x.key === step.dim)!;
             return (
               <section className="py-10 text-center">
-                <span className="font-serif text-[9rem] leading-none text-champagne md:text-[12rem]">{dim.key}</span>
+                <WaxLetter letter={dim.key} size={190} className="mx-auto" />
                 <h2 className="mt-2 font-serif text-4xl">{dim.name}.</h2>
                 <p className="mt-4 font-serif text-2xl italic leading-snug text-champagne md:text-3xl">{dim.intro}</p>
                 <div className="mt-12 flex justify-center gap-4">
@@ -237,14 +238,14 @@ export default function Flow() {
             const n = QUESTIONS.indexOf(q) + 1;
             return (
               <section>
-                <div className="flex items-baseline gap-4">
-                  <span className="font-serif text-6xl leading-none text-champagne">{q.dimension}</span>
+                <div className="flex items-center gap-4">
+                  <WaxLetter letter={q.dimension} size={68} />
                   <span className="label text-burgundy/60">{q.dimension}{QUESTIONS.filter((x) => x.dimension === q.dimension).indexOf(q) + 1} · Afirmación {n} de {QUESTIONS.length}</span>
                 </div>
                 <h2 className="mt-6 font-serif text-3xl leading-snug md:text-4xl">{q.text}</h2>
                 <fieldset className="mt-10 space-y-2">
                   <legend className="sr-only">Elegí la opción que mejor te representa</legend>
-                  {SCALE.map((s) => (
+                  {optionsFor(q).map((s) => (
                     <Choice key={s.value} name={q.id} selected={d.answers[q.id] === s.value} onSelect={() => answer(q.id, s.value)}>
                       <span className="mr-3 font-serif text-lg text-champagne">{s.value}</span>{s.label}
                     </Choice>

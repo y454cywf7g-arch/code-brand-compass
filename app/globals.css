@@ -74,3 +74,21 @@ body { background: #F2EAE1; color: #490E17; font-family: var(--font-sans), syste
   .compass-dial, .compass-sway, .seal-breathe, .seal-ring-loop, .seal-shine-loop::after { animation: none !important; }
   .compass-pulse { display: none; }
 }
+
+/* Retrato con flores: acercamiento lento y continuo */
+.kenburns { animation: kenburns 18s ease-in-out infinite alternate; transform-origin: 50% 30%; }
+@keyframes kenburns { from { transform: scale(1); } to { transform: scale(1.08); } }
+@media (prefers-reduced-motion: reduce) { .kenburns { animation: none; } }
+
+/* Letras del método en sello de lacre */
+.wax-stamp { animation: sealStamp 1.1s cubic-bezier(.2,.9,.25,1) .1s both; transform-origin: 50% 50%; }
+.wax-breathe { animation: sealBreathe 6s ease-in-out 1.4s infinite; }
+.wax-shine { animation: waxShine 5.5s ease-in-out 1.3s infinite; }
+@keyframes waxShine { 0% { transform: rotate(18deg) translateX(0); } 30%, 100% { transform: rotate(18deg) translateX(190px); } }
+@media (prefers-reduced-motion: reduce) { .wax-stamp, .wax-breathe, .wax-shine { animation: none !important; } }
+
+/* Brand Roadmap animado */
+.roadmap-pulse { animation: roadmapPulse 2.2s ease-out infinite; }
+@keyframes roadmapPulse { 0% { opacity: .8; transform: scale(1); } 100% { opacity: 0; transform: scale(1.9); } }
+.roadmap-spark { filter: drop-shadow(0 0 4px #F0DDB0); }
+@media (prefers-reduced-motion: reduce) { .roadmap-pulse { animation: none; } .roadmap-spark { display: none; } }

@@ -1,4 +1,4 @@
-import { DIMENSIONS, QUESTIONS, SCALE, LEVELS, PROFILES } from '@/lib/methodology';
+import { DIMENSIONS, QUESTIONS, LEVELS, PROFILES } from '@/lib/methodology';
 
 export const metadata = { title: 'Cuestionario de respaldo — CODE Brand Compass', robots: { index: false } };
 
@@ -9,13 +9,13 @@ export default function Respaldo() {
       <p className="label text-burgundy/70">CODE Brand Compass by ANA CODE · Cuestionario de respaldo (sin conexión)</p>
       <h1 className="mt-1 font-serif text-2xl">Tu punto de partida en 16 afirmaciones</h1>
       <p className="mt-1">Nombre: ______________________________ Profesión: ______________________ Correo (opcional): ______________________</p>
-      <p className="mt-2 text-burgundy/80">Marcá un número por afirmación. {SCALE.map((s) => `${s.value} = ${s.label}`).join(' · ')}</p>
+      <p className="mt-2 text-burgundy/80">Marcá un número por afirmación: el 1 es tu punto de partida y el 5, el mayor desarrollo. Debajo de cada una están sus cinco opciones.</p>
       {DIMENSIONS.map((d) => (
         <section key={d.key} className="mt-3 break-inside-avoid">
           <h2 className="border-b border-champagne font-serif text-lg">{d.key} — {d.fullName}</h2>
           <table className="w-full"><tbody>
             {QUESTIONS.filter((q) => q.dimension === d.key).map((q, i) => (
-              <tr key={q.id} className="border-b border-burgundy/10"><td className="w-8 py-1">{d.key}{i + 1}</td><td className="py-1 pr-2">{q.text}</td><td className="whitespace-nowrap py-1 text-right tracking-[0.4em]">①②③④⑤</td></tr>
+              <tr key={q.id} className="border-b border-burgundy/10"><td className="w-8 py-1">{d.key}{i + 1}</td><td className="py-1 pr-2">{q.text}<span className="block text-[9px] text-burgundy/60">{q.options.map((o, j) => `${j + 1} ${o}`).join(' · ')}</span></td><td className="whitespace-nowrap py-1 text-right tracking-[0.4em]">①②③④⑤</td></tr>
             ))}
             <tr><td /><td className="py-1 text-right">Suma {d.key}: ____ → Puntaje {d.key} = ((suma − 4) ÷ 16) × 100 = ______</td><td /></tr>
           </tbody></table>

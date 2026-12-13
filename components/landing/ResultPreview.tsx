@@ -1,6 +1,7 @@
 'use client';
-import { useState } from 'react';
-import { CodeIndexGauge, BrandDNARadar, BrandCompass } from '@/components/graphics';
+import { useEffect, useState } from 'react';
+import { CodeIndexGauge, BrandDNARadar, BrandCompass, RoadmapPath } from '@/components/graphics';
+import { ROADMAP_PREVIEW } from '@/lib/recommendations';
 import { LEVELS, PROFILES, type DimensionKey } from '@/lib/methodology';
 
 // Datos de demostración, rotulados como ejemplo. Nunca se guardan ni se mezclan con datos reales.
@@ -16,6 +17,14 @@ const EXAMPLE: Record<DimensionKey, number> = { C: 75, O: 62.5, D: 37.5, E: 50 }
 
 export function ResultPreview() {
   const [hover, setHover] = useState<number | null>(null);
+  const [week, setWeek] = useState(0);
+  const [auto, setAuto] = useState(true);
+  useEffect(() => {
+    if (!auto) return;
+    const t = setInterval(() => setWeek((w) => (w + 1) % 4), 4200);
+    return () => clearInterval(t);
+  }, [auto]);
+  const pick = (i: number) => { setAuto(false); setWeek(i); };
   return (
     <div>
       <div className="grid items-center gap-10 md:grid-cols-[0.8fr_1.2fr]">
@@ -26,16 +35,17 @@ export function ResultPreview() {
         <div className="bg-burgundy p-4"><BrandDNARadar scores={EXAMPLE} priority="D" /></div>
       </div>
       <div className="mt-6 grid items-center gap-6 bg-burgundy p-6 text-ivory md:grid-cols-[0.6fr_1.4fr]">
-        <div className="mx-auto w-full max-w-[180px]"><BrandCompass priority="D" intro={false} /></div>
+        <div className="mx-auto w-full max-w-[180px]"><BrandCompass priority="D" animated /></div>
         <div>
           <p className="label text-champagne">Brand Roadmap · 30 días</p>
-          <svg viewBox="0 0 360 80" className="mt-3 w-full" aria-label="Ruta de cuatro etapas: Definición, Identidad y diferenciación, Comunicación, Posicionamiento y crecimiento">
-            <path d="M20 50 C 70 0, 100 10, 130 25 S 190 80, 230 60 S 300 15, 340 25" fill="none" stroke="#C5A16B" strokeWidth="1.3" strokeDasharray="5 6" />
-            {[[20, 50], [130, 25], [230, 60], [340, 25]].map(([x, y], i) => (
-              <g key={i}><circle cx={x} cy={y} r="12" fill="#490E17" stroke="#C5A16B" strokeWidth="1.2" /><text x={x} y={y + 5} textAnchor="middle" fontSize="13" fill="#F2EAE1" fontFamily="var(--font-serif)">0{i + 1}</text></g>
-            ))}
-          </svg>
-          <p className="mt-2 text-xs text-ivory/60">Definición · Identidad y diferenciación · Comunicación · Posicionamiento y crecimiento</p>
+          <RoadmapPath active={week} onSelect={pick} labels={ROADMAP_PREVIEW.map((w) => w.name)} />
+          <div key={week} className="fade-up mt-4 min-h-[8.5rem] border-l border-champagne pl-4">
+            <p className="text-[11px] uppercase tracking-label text-champagne">Semana {week + 1} de 4</p>
+            <p className="mt-1 font-serif text-2xl text-ivory">{ROADMAP_PREVIEW[week].name}</p>
+            <p className="mt-1 text-sm leading-relaxed text-ivory/75">{ROADMAP_PREVIEW[week].objective}</p>
+            <p className="mt-2 text-xs leading-relaxed text-ivory/60"><span className="text-champagne">Ejemplo de tarea:</span> {ROADMAP_PREVIEW[week].example}</p>
+          </div>
+          <p className="mt-3 text-[11px] text-ivory/45">{auto ? 'Recorriendo las cuatro semanas. Tocá una estación para detenerte.' : 'Tocá cada estación para ver qué se trabaja.'}</p>
         </div>
       </div>
       <p className="mt-4 text-center text-xs text-burgundy/55">Ejemplo ilustrativo. Tu resultado se calcula con tus propias respuestas.</p>

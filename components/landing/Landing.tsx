@@ -188,16 +188,25 @@ export function Landing({ eventName, eventSlug }: { eventName?: string; eventSlu
       {/* 05 SOBRE ANA CODE */}
       <section>
         <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 md:grid-cols-[0.9fr_1.1fr] md:px-10 md:py-28">
-          <Reveal className="relative">
-            <AnaPhoto />
-            <div className="absolute -bottom-8 -right-4 w-24 md:-right-8 md:w-28"><SealStamp size={112} loop className="!h-auto !w-full" /></div>
+          <Reveal className="relative pb-16 md:pb-24">
+            <div className="w-[80%]"><AnaPhoto /></div>
+            <div className="absolute bottom-0 right-0 w-[52%]">
+            <figure className="overflow-hidden border-[6px] border-ivory shadow-[0_24px_48px_-20px_rgba(73,14,23,0.55)]">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src="/brand/ana-flores.jpg" alt="Retrato editorial de ANA CODE con flores" loading="lazy" className="kenburns aspect-[3/4] w-full object-cover object-top" />
+            </figure>
+            <div className="absolute -bottom-6 -left-10 w-20 md:-left-12 md:w-24"><SealStamp size={96} loop className="!h-auto !w-full" /></div>
+            </div>
           </Reveal>
           <Reveal delay={120}>
             <p className="label text-burgundy/60">05 · Sobre ANA CODE</p>
             <h2 className="mt-3 font-serif text-4xl leading-tight md:text-5xl">No es solo redes ni estética. Es la <span className="italic text-champagne">estrategia</span> detrás de tu marca.</h2>
-            <p className="mt-6 leading-relaxed text-burgundy/80">
-              ANA CODE acompaña la construcción, la dirección estratégica y el posicionamiento de marcas personales y profesionales.
-              Integra identidad, mentalidad, imagen estratégica, posicionamiento y marketing 360° para que tu valor se traduzca en oportunidades.
+            <p className="mt-6 text-lg leading-relaxed text-burgundy">
+              ANA CODE es una marca de estrategia para marcas personales y profesionales. Parte de una idea simple: el talento no alcanza si nadie entiende qué lo hace valioso.
+            </p>
+            <p className="mt-4 leading-relaxed text-burgundy/75">
+              Por eso une lo que suele trabajarse por separado: identidad, mentalidad, imagen estratégica, posicionamiento y marketing 360°.
+              El resultado es una marca coherente, reconocible y preparada para convertir su valor en oportunidades.
             </p>
             <ol className="mt-9 grid gap-px bg-champagne/50 sm:grid-cols-3">
               {PILLARS.map((p, i) => (
@@ -209,7 +218,7 @@ export function Landing({ eventName, eventSlug }: { eventName?: string; eventSlu
               ))}
             </ol>
             <div className="mt-9">
-              <p className="label text-burgundy/60">Trayectoria</p>
+              <p className="label text-burgundy/60">La experiencia detrás de ANA CODE</p>
               <ul className="mt-3 divide-y divide-champagne/50 border-y border-champagne/50">
                 {TRACK.map((t) => (
                   <li key={t.what} className="grid grid-cols-[6.5rem_1fr] items-baseline gap-4 py-3">
@@ -219,8 +228,13 @@ export function Landing({ eventName, eventSlug }: { eventName?: string; eventSlu
                 ))}
               </ul>
             </div>
-            <p className="mt-8 font-script text-5xl leading-none text-burgundy md:text-6xl">Ana Belén Benegas</p>
-            <p className="mt-2 text-xs uppercase tracking-label text-burgundy/55">Fundadora de ANA CODE</p>
+            <div className="mt-9 flex items-center gap-4">
+              <SealStamp size={56} loop />
+              <div>
+                <p className="font-serif text-2xl tracking-[0.3em] text-burgundy">ANA CODE</p>
+                <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-champagne">Identity · Direction · Positioning</p>
+              </div>
+            </div>
           </Reveal>
         </div>
       </section>

@@ -5,7 +5,7 @@ import { CRM_STATUSES, crmLabel, opportunityFor } from '@/lib/server/studio';
 import { addNote, updateFollowUp, anonymizeParticipant } from '../../../actions';
 import { currentAdmin } from '@/lib/server/auth';
 const VALUE_LABEL: Record<string, string> = { valueAudience: '¿A quién ayudás?', valueOutcome: '¿Qué resultado logran con vos?', valueEdge: '¿Qué te hace distinta o distinto?' };
-import { QUESTIONS, SCALE, STAGES, COMPLEMENTARY, type DimensionKey } from '@/lib/methodology';
+import { QUESTIONS, STAGES, COMPLEMENTARY, type DimensionKey } from '@/lib/methodology';
 import { SECTORS } from '@/lib/recommendations';
 import { BrandDNARadar, PositioningMap } from '@/components/graphics';
 import { fmt, fdate, DIM, OppBadge } from '@/components/studio/ui';
@@ -84,7 +84,7 @@ export default async function Ficha({ params }: { params: { id: string } }) {
                   <div className="mt-4 grid gap-6 md:grid-cols-2">
                     <table className="w-full text-sm"><tbody>
                       {QUESTIONS.map((q) => (
-                        <tr key={q.id} className="border-b border-burgundy/10 align-top"><td className="py-1.5 pr-2 text-xs text-burgundy/60">{q.dimension}</td><td className="py-1.5 pr-3">{q.text}</td><td className="py-1.5 text-right font-serif text-lg">{ans[q.id] ?? '—'}</td></tr>
+                        <tr key={q.id} className="border-b border-burgundy/10 align-top"><td className="py-1.5 pr-2 text-xs text-burgundy/60">{q.dimension}</td><td className="py-1.5 pr-3">{q.text}{ans[q.id] ? <span className="mt-0.5 block text-xs text-burgundy/60">{q.options[ans[q.id] - 1]}</span> : null}</td><td className="py-1.5 text-right font-serif text-lg">{ans[q.id] ?? '—'}</td></tr>
                       ))}
                     </tbody></table>
                     <div>
@@ -95,7 +95,6 @@ export default async function Ficha({ params }: { params: { id: string } }) {
                       {a.report?.actions && <><p className="mt-4 text-xs uppercase tracking-wide text-burgundy/60">Acciones sugeridas</p><ol className="list-decimal pl-5 text-sm">{a.report.actions.map((x: string) => <li key={x}>{x}</li>)}</ol></>}
                     </div>
                   </div>
-                  <p className="mt-2 text-xs text-burgundy/50">Escala: {SCALE.map((s) => `${s.value} = ${s.label}`).join(' · ')}</p>
                 </details>
               </section>
             );

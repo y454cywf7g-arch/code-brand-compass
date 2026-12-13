@@ -43,10 +43,10 @@ export function AnaPhoto({ className = '' }: { className?: string }) {
   if (failed) {
     return (
       <div className={`flex aspect-[4/5] items-center justify-center border border-champagne/60 bg-burgundy text-center ${className}`}>
-        <span className="label px-6 text-champagne/80">Espacio para la fotografía original de Ana</span>
+        <span className="label px-6 text-champagne/80">Espacio para la fotografía de ANA CODE</span>
       </div>
     );
   }
   // eslint-disable-next-line @next/next/no-img-element
-  return <img ref={ref} src={site.photo} alt="Ana, fundadora de ANA CODE" className={`aspect-[4/5] w-full object-cover ${className}`} onError={() => setFailed(true)} />;
+  return <img ref={ref} src={site.photo} alt="Retrato de ANA CODE" className={`aspect-[4/5] w-full object-cover ${className}`} onError={() => setFailed(true)} />;
 }

@@ -352,3 +352,6 @@ export function territoryFor(profile: Profile) {
     ],
   };
 }
+
+/** Vista previa del Brand Roadmap para la landing: semanas, objetivo y una tarea de ejemplo. */
+export const ROADMAP_PREVIEW = WEEK_BANK.map((w, i) => ({ week: i + 1, name: w.name, objective: w.objective, example: w.tasks[0].task }));

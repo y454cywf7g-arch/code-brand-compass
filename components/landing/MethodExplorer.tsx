@@ -1,27 +1,37 @@
 'use client';
-import { useState } from 'react';
-import { BrandCompass } from '@/components/graphics';
+import { useEffect, useState } from 'react';
+import { BrandCompass, WaxLetter } from '@/components/graphics';
 import { DIMENSIONS, QUESTIONS, type DimensionKey } from '@/lib/methodology';
 
 /** Explorador didáctico del Método CODE: al elegir una dimensión, la brújula gira hacia ella. */
 export function MethodExplorer() {
-  const [k, setK] = useState<DimensionKey>('C');
+  const [k, setKState] = useState<DimensionKey>('C');
+  const [auto, setAuto] = useState(true);
+  // Recorrido automático C → O → D → E hasta que la persona elige una dimensión.
+  useEffect(() => {
+    if (!auto) return;
+    const t = setInterval(() => setKState((cur) => DIMENSIONS[(DIMENSIONS.findIndex((x) => x.key === cur) + 1) % 4].key), 5200);
+    return () => clearInterval(t);
+  }, [auto]);
+  const setK = (v: DimensionKey) => { setAuto(false); setKState(v); };
   const d = DIMENSIONS.find((x) => x.key === k)!;
   const sample = QUESTIONS.find((q) => q.dimension === k)!;
   const idx = DIMENSIONS.findIndex((x) => x.key === k);
   return (
     <div className="grid items-center gap-12 md:grid-cols-[0.95fr_1.05fr]">
       <div className="relative mx-auto w-full max-w-[400px]">
-        <BrandCompass priority={k} intro={false} />
-        <p className="mt-4 text-center text-xs text-ivory/55">La brújula señala la dimensión que estás explorando.</p>
+        <BrandCompass priority={k} animated />
+        <p className="mt-4 text-center text-xs text-ivory/55">{auto ? 'La brújula recorre el método. Tocá una dimensión para detenerla.' : 'La brújula señala la dimensión que estás explorando.'}</p>
       </div>
       <div>
         <div role="tablist" aria-label="Dimensiones del Método CODE" className="grid grid-cols-4 border-b border-champagne/40">
           {DIMENSIONS.map((x) => (
             <button key={x.key} role="tab" aria-selected={k === x.key} aria-controls="method-panel" onClick={() => setK(x.key)}
               className={`group relative pb-4 pt-2 text-left transition-colors ${k === x.key ? 'text-champagne' : 'text-ivory/50 hover:text-ivory'}`}>
-              <span className="block font-serif text-5xl leading-none md:text-6xl">{x.key}</span>
-              <span className="mt-1 block text-[10px] uppercase tracking-label md:text-[11px]">{x.name}</span>
+              <span className="flex h-14 items-center md:h-16">
+                {k === x.key ? <WaxLetter key={x.key} letter={x.key} size={60} /> : <span className="font-serif text-5xl leading-none md:text-6xl">{x.key}</span>}
+              </span>
+              <span className="mt-1 block truncate pr-1 text-[9px] uppercase tracking-[0.1em] sm:text-[10px] md:text-[11px] md:tracking-label">{x.name}</span>
               <span className={`absolute -bottom-px left-0 h-px bg-champagne transition-all duration-500 ${k === x.key ? 'w-full' : 'w-0 group-hover:w-1/2'}`} />
             </button>
           ))}
