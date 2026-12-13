@@ -23,19 +23,21 @@ const DISCOVER: { module: keyof typeof MODULES; items: string[] }[] = [
   { module: 'roadmap', items: ['Tu plan de 30 días', 'Tu informe descargable'] },
 ];
 
+// Contenido definido por ANA CODE (13/12/2026).
 const PILLARS = [
-  { t: 'Identity', d: 'Quién sos, qué te mueve y qué valor real aportás.' },
-  { t: 'Direction', d: 'Decisiones claras sobre hacia dónde crecer y qué priorizar.' },
-  { t: 'Positioning', d: 'Cómo querés ser reconocido o reconocida, y elegido o elegida.' },
+  { t: 'Identidad', d: 'Quién sos y qué representás.' },
+  { t: 'Mentalidad', d: 'Asumir, proyectar y sostener tu crecimiento.' },
+  { t: 'Imagen estratégica', d: 'Tu presencia alineada a tus objetivos.' },
+  { t: 'Posicionamiento', d: 'Autoridad, reputación y oportunidades.' },
 ];
 
-// Solo trayectoria declarada por Ana. Sin certificaciones terminadas, clientes ni testimonios inventados.
 const TRACK = [
-  { when: '10 años', what: 'Ventas digitales' },
-  { when: '5 años', what: 'Marketing político' },
-  { when: 'Formación', what: 'Asesoría de imagen' },
-  { when: 'En curso', what: 'Coaching ejecutivo · Certificación en coaching de negocios' },
+  { when: '10 años', what: 'en ventas digitales' },
+  { when: '5 años', what: 'en marketing político y de empresas' },
+  { when: 'Formación', what: 'en asesoría de imagen' },
+  { when: 'En curso', what: 'certificación en business coaching' },
 ];
+
 
 const STEPS = [
   { n: '01', t: 'Completá el diagnóstico', d: '16 afirmaciones del Método CODE y algunas preguntas para personalizar tu resultado.' },
@@ -213,50 +215,39 @@ export function Landing({ eventName, eventSlug }: { eventName?: string; eventSlu
         </div>
       </section>
 
-      {/* 05 SOBRE ANA CODE */}
+      {/* 05 SOBRE ANA CODE — texto definido por ANA CODE, en versión breve */}
       <section>
-        <div className="mx-auto grid max-w-6xl items-center gap-12 px-6 py-20 md:grid-cols-[0.9fr_1.1fr] md:px-10 md:py-28">
+        <div className="mx-auto grid max-w-6xl items-center gap-14 px-6 py-20 md:grid-cols-[0.85fr_1.15fr] md:px-10 md:py-28">
           <Reveal className="relative">
             <AnaPhoto />
             <div className="absolute -bottom-8 -right-4 w-24 md:-right-8 md:w-28"><SealStamp size={112} loop className="!h-auto !w-full" /></div>
           </Reveal>
           <Reveal delay={120}>
             <p className="label text-burgundy/60">05 · Sobre ANA CODE</p>
-            <h2 className="mt-3 font-serif text-4xl leading-tight md:text-5xl">No es solo redes ni estética. Es la <span className="italic text-champagne">estrategia</span> detrás de tu marca.</h2>
-            <p className="mt-6 text-lg leading-relaxed text-burgundy">
-              ANA CODE es una marca de estrategia para marcas personales y profesionales. Parte de una idea simple: el talento no alcanza si nadie entiende qué lo hace valioso.
+            <h2 className="mt-3 font-serif text-4xl leading-tight md:text-5xl">Estratega de marca personal y <span className="italic text-champagne">crecimiento profesional</span>.</h2>
+            <p className="mt-6 leading-relaxed text-burgundy/80">
+              Con base en Paraguay, ANA CODE acompaña a líderes, profesionales y emprendedores a transformar su experiencia e identidad en una marca diferenciada, reconocible y con valor comercial.
             </p>
-            <p className="mt-4 leading-relaxed text-burgundy/75">
-              Por eso une lo que suele trabajarse por separado: identidad, mentalidad, imagen estratégica, posicionamiento y marketing 360°.
-              El resultado es una marca coherente, reconocible y preparada para convertir su valor en oportunidades.
-            </p>
-            <ol className="mt-9 grid gap-px bg-champagne/50 sm:grid-cols-3">
+            <blockquote className="mt-7 border-l-2 border-champagne pl-5 font-serif text-xl leading-snug text-burgundy md:text-2xl">
+              No se trata solo de ganar visibilidad, sino de convertirla en <span className="italic text-champagne">autoridad y oportunidades reales</span>.
+            </blockquote>
+            <ol className="mt-9 grid grid-cols-2 gap-px bg-champagne/50">
               {PILLARS.map((p, i) => (
-                <li key={p.t} className="bg-ivory p-5">
-                  <span className="font-serif text-sm text-champagne">0{i + 1}</span>
-                  <p className="mt-2 font-serif text-2xl text-burgundy">{p.t}</p>
-                  <p className="mt-2 text-sm leading-relaxed text-burgundy/70">{p.d}</p>
+                <li key={p.t} className="bg-ivory p-4">
+                  <span className="font-serif text-xs text-champagne">0{i + 1}</span>
+                  <p className="mt-1 font-serif text-lg leading-tight text-burgundy md:text-xl">{p.t}</p>
+                  <p className="mt-1.5 text-xs leading-relaxed text-burgundy/65">{p.d}</p>
                 </li>
               ))}
             </ol>
-            <div className="mt-9">
-              <p className="label text-burgundy/60">La experiencia detrás de ANA CODE</p>
-              <ul className="mt-3 divide-y divide-champagne/50 border-y border-champagne/50">
-                {TRACK.map((t) => (
-                  <li key={t.what} className="grid grid-cols-[6.5rem_1fr] items-baseline gap-4 py-3">
-                    <span className="font-serif text-xl text-burgundy">{t.when}</span>
-                    <span className="text-sm leading-snug text-burgundy/80">{t.what}</span>
-                  </li>
-                ))}
-              </ul>
-            </div>
-            <div className="mt-9 flex items-center gap-4">
-              <SealStamp size={56} loop />
-              <div>
-                <p className="font-serif text-2xl tracking-[0.3em] text-burgundy">ANA CODE</p>
-                <p className="mt-1 text-[10px] uppercase tracking-[0.18em] text-champagne">Identity · Direction · Positioning</p>
-              </div>
-            </div>
+            <ul className="mt-8 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-champagne/50 pt-6">
+              {TRACK.map((t) => (
+                <li key={t.what}>
+                  <span className="block font-serif text-2xl leading-none text-burgundy">{t.when}</span>
+                  <span className="mt-1 block text-xs leading-snug text-burgundy/65">{t.what}</span>
+                </li>
+              ))}
+            </ul>
           </Reveal>
         </div>
       </section>
