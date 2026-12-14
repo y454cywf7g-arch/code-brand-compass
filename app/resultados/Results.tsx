@@ -132,7 +132,7 @@ export default function Results() {
       <section className="bg-burgundy text-ivory">
         <div className="mx-auto grid max-w-5xl items-center gap-12 px-6 py-20 md:grid-cols-2 md:py-24">
           <div className="mx-auto w-full max-w-[380px]">
-            <BrandCompass priority={result.priority} />
+            <BrandCompass priority={result.priority} animated />
             <p className="mt-4 text-center text-sm leading-relaxed text-ivory/80">La brújula indica la dimensión estratégica que conviene priorizar en esta etapa: <strong className="text-champagne">{DIM_NAME[result.priority]}</strong>.</p>
             {result.priorityReason && <p className="mt-2 text-center text-xs text-ivory/65">{result.priorityReason}</p>}
             {ties.length > 1 && <p className="mt-1 text-center text-xs text-ivory/55">Dimensiones empatadas: {ties.map((k) => DIM_NAME[k]).join(', ')}.</p>}

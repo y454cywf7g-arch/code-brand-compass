@@ -51,7 +51,7 @@ function Hl({ children }: { children: React.ReactNode }) {
   return <strong className="font-medium text-burgundy [background:linear-gradient(transparent_62%,rgba(197,161,107,0.45)_62%)] px-0.5">{children}</strong>;
 }
 
-export function Landing({ eventName, eventSlug }: { eventName?: string; eventSlug?: string }) {
+export function Landing({ eventName, eventSlug, closed = false }: { eventName?: string; eventSlug?: string; closed?: boolean }) {
   const start = eventSlug ? `/diagnostico?event=${encodeURIComponent(eventSlug)}` : '/diagnostico';
   return (
     <main className="overflow-x-hidden">
@@ -77,7 +77,7 @@ export function Landing({ eventName, eventSlug }: { eventName?: string; eventSlu
               Descubrí tu punto de partida, reconocé tu diferencial y definí la dirección estratégica de tu marca personal.
             </p>
             <div className="mt-9 flex flex-col gap-4 sm:flex-row sm:items-center">
-              <Link href={start} className="btn-primary">Descubrí tu Brand Compass <span aria-hidden>→</span></Link>
+              <Link href={start} className="btn-primary">{closed ? 'Diagnóstico en pausa' : 'Descubrí tu Brand Compass'} <span aria-hidden>→</span></Link>
               <a href="#como-funciona" className="label px-2 py-3 text-ivory/70 hover:text-champagne">¿Cómo funciona?</a>
             </div>
             <ul className="mt-10 grid grid-cols-2 gap-x-6 gap-y-3 border-t border-champagne/40 pt-6 text-sm text-ivory/75">
@@ -280,7 +280,7 @@ export function Landing({ eventName, eventSlug }: { eventName?: string; eventSlu
           <Reveal>
             <div className="mx-auto mb-10 h-px w-24 bg-champagne" />
             <h2 className="font-serif text-4xl leading-tight md:text-6xl">Tu próximo nivel profesional necesita una <span className="font-script text-5xl text-champagne md:text-7xl">dirección estratégica</span>.</h2>
-            <Link href={start} className="btn-primary mt-12">Comenzar mi diagnóstico <span aria-hidden>→</span></Link>
+            <Link href={start} className="btn-primary mt-12">{closed ? 'Diagnóstico en pausa' : 'Comenzar mi diagnóstico'} <span aria-hidden>→</span></Link>
             <p className="mt-5 text-sm text-ivory/55">Gratuito · Resultado inmediato · Sin instalar aplicaciones</p>
           </Reveal>
         </div>

@@ -4,6 +4,7 @@ import { score, profileFor } from '@/lib/scoring';
 import { buildReport } from '@/lib/recommendations';
 import { adminDb } from '@/lib/server/db';
 import { site } from '@/lib/site';
+import { diagnosticState, CLOSE_GRACE_MS } from '@/lib/server/settings';
 
 export const runtime = 'nodejs';
 export const dynamic = 'force-dynamic';
@@ -23,6 +24,12 @@ export async function POST(req: Request) {
   if (!parsed.success) return NextResponse.json({ ok: false, error: 'invalid', issues: parsed.error.flatten() }, { status: 400 });
   const s = parsed.data;
   if (s.website) return NextResponse.json({ ok: true, id: null }); // honeypot
+
+  // Diagnóstico cerrado: se aceptan durante 24 h los que ya estaban completos en el dispositivo.
+  const state = await diagnosticState();
+  if (!state.open && (!state.closedAt || Date.now() - Date.parse(state.closedAt) > CLOSE_GRACE_MS)) {
+    return NextResponse.json({ ok: false, error: 'closed' }, { status: 400 });
+  }
 
   // Límite anti-abuso: máx. 5 diagnósticos por correo por hora.
   const since = new Date(Date.now() - 3600_000).toISOString();

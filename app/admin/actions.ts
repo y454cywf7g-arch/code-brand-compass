@@ -87,3 +87,15 @@ export async function signOut() {
   await sessionClient().auth.signOut();
   redirect('/admin/login');
 }
+
+/** Abre o pone en pausa el diagnóstico público. Al cerrar, los diagnósticos ya completados se siguen guardando 24 h. */
+export async function setDiagnosticOpen(form: FormData) {
+  const admin = await requireAdmin();
+  const open = z.enum(['true', 'false']).parse(form.get('open')) === 'true';
+  const message = z.string().trim().max(280).parse(form.get('message') ?? '');
+  const value = open ? { open: true } : { open: false, closedAt: new Date().toISOString(), message: message || null };
+  const { error } = await adminDb()!.from('app_settings').upsert({ key: 'diagnostic', value, updated_at: new Date().toISOString() });
+  if (error) throw new Error('No se pudo guardar el estado del diagnóstico. ¿Está creada la tabla app_settings?');
+  await audit(admin.email, open ? 'diagnostic_open' : 'diagnostic_close');
+  revalidatePath('/'); revalidatePath('/diagnostico'); revalidatePath('/admin');
+}

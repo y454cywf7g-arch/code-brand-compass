@@ -1,3 +1,4 @@
+import { diagnosticState } from '@/lib/server/settings';
 import { notFound } from 'next/navigation';
 import { Landing } from '@/components/landing/Landing';
 import { adminDb } from '@/lib/server/db';
@@ -21,5 +22,6 @@ export async function generateMetadata({ params }: { params: { slug: string } })
 export default async function EventPage({ params }: { params: { slug: string } }) {
   const e = await getEvent(params.slug);
   if (!e) notFound();
-  return <Landing eventName={e.name} eventSlug={e.slug} />;
+  const { open } = await diagnosticState();
+  return <Landing eventName={e.name} eventSlug={e.slug} closed={!open} />;
 }

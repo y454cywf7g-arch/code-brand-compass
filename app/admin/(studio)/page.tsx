@@ -5,11 +5,13 @@ import { Stat, Bars, fmt, DIM } from '@/components/studio/ui';
 import { STAGES, COMPLEMENTARY } from '@/lib/methodology';
 import { SECTORS } from '@/lib/recommendations';
 import { FilterBar } from '@/components/studio/FilterBar';
+import { diagnosticState } from '@/lib/server/settings';
+import { setDiagnosticOpen } from '@/app/admin/actions';
 
 const optLabels = (key: string) => Object.fromEntries(COMPLEMENTARY.find((c) => c.key === key)!.options.map((o) => [o.value, o.label]));
 
 export default async function Overview({ searchParams }: { searchParams: Filters }) {
-  const [rows, events, funnel] = await Promise.all([loadRows(searchParams), loadEvents(), funnelCounts()]);
+  const [rows, events, funnel, state] = await Promise.all([loadRows(searchParams), loadEvents(), funnelCounts(), diagnosticState()]);
   const a = aggregates(rows);
   const completion = funnel && funnel.assessment_started ? Math.round((funnel.assessment_completed / funnel.assessment_started) * 100) : null;
   return (
@@ -20,6 +22,20 @@ export default async function Overview({ searchParams }: { searchParams: Filters
           <h1 className="font-serif text-4xl">Overview</h1>
         </div>
       </div>
+      <section className={`mt-6 flex flex-wrap items-center justify-between gap-4 border p-5 ${state.open ? 'border-champagne/60 bg-white/40' : 'border-raspberry/50 bg-raspberry/5'}`}>
+        <div>
+          <p className="label text-burgundy/60">Diagnóstico público</p>
+          <p className="mt-1 font-serif text-2xl">{state.open ? 'Abierto' : 'En pausa'}</p>
+          <p className="mt-1 max-w-xl text-sm text-burgundy/65">{state.open
+            ? 'Cualquier persona con el enlace o el QR puede completar el diagnóstico.'
+            : `Cerrado${state.closedAt ? ` el ${new Date(state.closedAt).toLocaleString('es-PY', { dateStyle: 'medium', timeStyle: 'short', timeZone: 'America/Asuncion' })}` : ''}. Los diagnósticos ya completados en un celular se siguen guardando durante 24 h. Los resultados y los datos del Studio no se tocan.`}</p>
+        </div>
+        <form action={setDiagnosticOpen} className="flex flex-wrap items-end gap-3">
+          <input type="hidden" name="open" value={state.open ? 'false' : 'true'} />
+          {state.open && <label className="text-xs">Mensaje para quien entre (opcional)<input name="message" maxLength={280} placeholder="Ej.: Se abre de nuevo en el próximo workshop." className="mt-1 block w-72 border border-burgundy/30 bg-transparent px-2 py-1.5 text-sm" /></label>}
+          <button className={state.open ? 'border border-burgundy px-4 py-2 text-sm hover:bg-burgundy hover:text-ivory' : 'bg-burgundy px-4 py-2 text-sm text-ivory hover:bg-raspberry'}>{state.open ? 'Poner en pausa' : 'Reabrir diagnóstico'}</button>
+        </form>
+      </section>
       <FilterBar events={events} params={searchParams} basePath="/admin" />
 
       {a.n === 0 ? (
